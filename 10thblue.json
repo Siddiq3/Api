@@ -1,48 +1,92 @@
 {
-   "results":[
-      {
-         "title":"TELUGU",
-         "url":"https://drive.google.com/file/d/1SximSoD5wzKtp8XvXH4fvEzbtDslUSo3/view?usp=share_link"
-      },
-      {
-         "title":"HINDI",
-         "url":"https://drive.google.com/file/d/1DegooLcEsL43cCIpvSFCap356OcrEoGw/view?usp=share_link"
-      },
-      {
-         "title":"ENGLISH",
-         "url":"https://drive.google.com/file/d/1VIRipRTMtvlkFX2Lvm-wHEvGTXDvEXAR/view?usp=share_link"
-      },
-      {
-         "title":"MATHS-EM",
-         "url":"https://drive.google.com/file/d/1GBOOiPIoHER9WE_Z2Pa6IAkVfm1qJ91m/view?usp=share_link"
-      },
-      {
-         "title":"MATHS-TM",
-         "url":"https://drive.google.com/file/d/1GBOOiPIoHER9WE_Z2Pa6IAkVfm1qJ91m/view?usp=share_link"
-      },
-      {
-         "title":"PS-EM",
-         "url":"https://drive.google.com/file/d/1DXJR8gT2tvw3ezwaX061xE7lm9kx504E/view?usp=share_link"
-      },
-      {
-         "title":"PS-TM",
-         "url":"https://drive.google.com/file/d/1DXJR8gT2tvw3ezwaX061xE7lm9kx504E/view?usp=share_link"
-      },
-      {
-         "title":"NS-EM",
-         "url":"https://drive.google.com/file/d/1GhfWm2XF8Ftr2XMt8x-Z6GMiQidx30yd/view?usp=share_link"
-      },
-      {
-         "title":"NS-TM",
-         "url":"https://drive.google.com/file/d/1GhfWm2XF8Ftr2XMt8x-Z6GMiQidx30yd/view?usp=share_link"
-      },
-      {
-         "title":"SOCIAL-EM",
-         "url":"https://drive.google.com/file/d/1cPKx_j8Jp_oAkTsoljgjP6VdUic5EDPC/view?usp=share_link"
-      },
-      {
-         "title":"SOCIAL-TM",
-         "url":"https://drive.google.com/file/d/1cPKx_j8Jp_oAkTsoljgjP6VdUic5EDPC/view?usp=share_link"
-      }
-   ]
+  "results": [
+    {
+      "title": "English – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/english-mp1.pdf"
+    },
+    {
+      "title": "Maths (English Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/maths-mp1-em.pdf"
+    },
+    {
+      "title": "Maths (Telugu Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/maths-mp1-tm.pdf"
+    },
+    {
+      "title": "Physical Science (English Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/physics-mp1-em.pdf"
+    },
+    {
+      "title": "Physical Science (Telugu Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/physics-mp1-tm.pdf"
+    },
+    {
+      "title": "Biology (English Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/biology-mp1-em.pdf"
+    },
+    {
+      "title": "Biology (Telugu Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/biology-mp1-tm.pdf"
+    },
+    {
+      "title": "Social Studies (English Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/social-mp1-em.pdf"
+    },
+    {
+      "title": "Social Studies (Telugu Medium) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/social-mp1-tm.pdf"
+    },
+    {
+      "title": "Telugu (First Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/telugu-fl-mp1.pdf"
+    },
+    {
+      "title": "Hindi (Second Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/hindi-sl-mp1.pdf"
+    },
+    {
+      "title": "Telugu (Second Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/telugu-sl-mp1.pdf"
+    },
+    {
+      "title": "Hindi (First Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/hindi-fl-mp1.pdf"
+    },
+    {
+      "title": "Special English – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/special-english-mp1.pdf"
+    },
+    {
+      "title": "Composite Telugu (Paper 1) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/composite-telugu-mp1.pdf"
+    },
+    {
+      "title": "Composite Sanskrit (Paper 2) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/composite-sanskrit-mp1.pdf"
+    },
+    {
+      "title": "Composite Hindi (Paper 2) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/composite-hindi-mp1.pdf"
+    },
+    {
+      "title": "Tamil (First Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/tamil-mp1.pdf"
+    },
+    {
+      "title": "Kannada (First Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/kannada-mp1.pdf"
+    },
+    {
+      "title": "Odia (First Language) – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/odia-mp1.pdf"
+    },
+    {
+      "title": "OSSC Sanskrit Paper 1 – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/ossc-sanskrit-p1-mp1.pdf"
+    },
+    {
+      "title": "OSSC Sanskrit Paper 2 – Blueprint 2027",
+      "url": "https://siddiq3.github.io/Api/mqp27/ossc-sanskrit-p2-mp1.pdf"
+    }
+  ]
 }
