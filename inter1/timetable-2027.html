@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Inter Time Table 2027</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, Roboto, sans-serif; background: #F4EFE2; color: #14342A; }
+  header { background: #14342A; color: #F4EFE2; padding: 18px 16px; }
+  h1 { margin: 0; font-size: 20px; }
+  header p { margin: 6px 0 0; font-size: 14px; }
+  #left { color: #F2B632; font-weight: 700; }
+  main { padding: 12px 16px 24px; max-width: 640px; margin: auto; }
+  h2 { font-size: 17px; margin: 20px 0 8px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+  td { padding: 10px; border-bottom: 1px solid #e3dccb; font-size: 14px; vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 700; width: 92px; }
+  tr.done td { color: #8a8a80; text-decoration: line-through; }
+  .note { font-size: 13px; line-height: 1.5; margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AP Inter Time Table 2027</h1>
+  <p>Theory exams 9:00 AM – 12:00 PM · <span id="left"></span></p>
+</header>
+<main>
+  <h2>1st Year (Paper-I)</h2>
+  <table>
+    <tr data-d="2027-02-24"><td>Wed, 24 Feb</td><td>Elective Languages Paper-I (Telugu, Sanskrit, Urdu, Hindi, Tamil, Oriya, Kannada, Arabic, French, Persian)</td></tr>
+    <tr data-d="2027-02-26"><td>Fri, 26 Feb</td><td>English Paper-I</td></tr>
+    <tr data-d="2027-03-01"><td>Mon, 1 Mar</td><td>Maths / Civics Paper-I</td></tr>
+    <tr data-d="2027-03-03"><td>Wed, 3 Mar</td><td>Biology / History Paper-I</td></tr>
+    <tr data-d="2027-03-05"><td>Fri, 5 Mar</td><td>Physics / Economics Paper-I</td></tr>
+    <tr data-d="2027-03-09"><td>Tue, 9 Mar</td><td>Chemistry / Commerce / Fine Arts Music / Sociology Paper-I</td></tr>
+    <tr data-d="2027-03-12"><td>Fri, 12 Mar</td><td>Public Administration / Logic Paper-I</td></tr>
+    <tr data-d="2027-03-15"><td>Mon, 15 Mar</td><td>Modern Language / Geography Paper-I</td></tr>
+  </table>
+
+  <h2>2nd Year (Paper-II)</h2>
+  <table>
+    <tr data-d="2027-02-25"><td>Thu, 25 Feb</td><td>Elective Languages Paper-II (Telugu, Sanskrit, Urdu, Hindi, Tamil, Oriya, Kannada, Arabic, French, Persian)</td></tr>
+    <tr data-d="2027-02-27"><td>Sat, 27 Feb</td><td>English Paper-II</td></tr>
+    <tr data-d="2027-03-02"><td>Tue, 2 Mar</td><td>Maths / Civics Paper-II</td></tr>
+    <tr data-d="2027-03-04"><td>Thu, 4 Mar</td><td>Biology / History Paper-II</td></tr>
+    <tr data-d="2027-03-08"><td>Mon, 8 Mar</td><td>Physics / Economics Paper-II</td></tr>
+    <tr data-d="2027-03-11"><td>Thu, 11 Mar</td><td>Chemistry / Commerce / Fine Arts Music / Sociology Paper-II</td></tr>
+    <tr data-d="2027-03-13"><td>Sat, 13 Mar</td><td>Public Administration / Logic Paper-II</td></tr>
+    <tr data-d="2027-03-16"><td>Tue, 16 Mar</td><td>Modern Language / Geography Paper-II</td></tr>
+  </table>
+
+  <p class="note">Practical exams: two sessions daily, 9 AM – 12 PM and 2 PM – 5 PM, including Sundays.<br>
+  Dates as announced by BIEAP. Always confirm on the official website <b>bie.ap.gov.in</b> and your hall ticket.</p>
+</main>
+<script>
+  // Grey out finished exams and show days left to the first one.
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var start = new Date(2027, 1, 24);
+  var days = Math.round((start - today) / 86400000);
+  document.getElementById('left').textContent = days > 0 ? days + ' days to go' : 'All the best! 🎯';
+  document.querySelectorAll('tr[data-d]').forEach(function (r) {
+    var p = r.dataset.d.split('-');
+    if (new Date(p[0], p[1] - 1, p[2]) < today) r.className = 'done';
+  });
+</script>
+</body>
+</html>
