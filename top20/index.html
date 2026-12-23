@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>StudyGarage Top 20 Questions</title>
+<!-- Subjects are listed in data.json. PDF: <subject>-<medium>.pdf. Page images: <subject>-<medium>/1.webp, 2.webp ... -->
+<!-- "pages": 0 (or left out) opens the PDF in Google's viewer instead of the images. -->
+<style>
+*{box-sizing:border-box;margin:0}body{background:#F6F1E7;color:#1D2A24;font:500 16px/1.5 system-ui,sans-serif;min-height:100vh}
+header{background:#14342A;color:#F4EFE2;padding:22px 20px}h1{font-size:23px;line-height:1.3}header p{color:#F2B632;font-weight:600;margin-top:4px}
+main{padding:20px;display:grid;gap:14px}button{font:700 19px/1.35 system-ui,sans-serif;width:100%;text-align:left;border:0;border-radius:20px;padding:22px;color:#F4EFE2;background:#17694F}button small{display:block;font-weight:500;font-size:14px;margin-top:3px}button.em{background:#F2B632;color:#14342A}button:active{opacity:.75}
+nav{position:sticky;top:0;z-index:2;background:#14342A;padding:8px;display:flex;gap:8px}nav button{font-size:15px;text-align:center;padding:12px 6px;border-radius:14px;background:#1C4336}nav button.on{background:#F2B632;color:#14342A}
+.pg{padding:8px;display:grid;gap:8px}img{width:100%;height:auto;aspect-ratio:210/297;background:#fff;border-radius:6px;display:block}
+</style></head><body><div id="app"><main>Loading...</main></div>
+<script>
+var app=document.getElementById('app'),q=new URLSearchParams(location.search),id=q.get('s')||'maths',S;
+var N={tm:['తెలుగు మీడియం','Telugu Medium'],em:['English Medium','ఇంగ్లీష్ మీడియం'],all:['Open questions','']};
+function home(){
+  app.innerHTML='<header><h1>'+S.name+': Top 20 Questions</h1><p>AP 10th, SSC 2027. With answers</p></header><main><div>Choose your medium / మీ మీడియం ఎంచుకోండి</div>'+
+  Object.keys(S.mediums).map(function(m){return '<button class="'+m+'" data-m="'+m+'">'+N[m][0]+'<small>'+N[m][1]+'</small></button>'}).join('')+'</main>';
+}
+function open_(m){
+  var M=S.mediums[m],b=id+'-'+m;
+  if(!M.pages){location.href='https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(new URL(b+'.pdf',location.href).href);return}
+  var h='<nav>'+Object.keys(S.mediums).map(function(k){return '<button data-m="'+k+'" class="'+(k==m?'on':'')+'">'+N[k][0]+'</button>'}).join('')+'</nav><div class="pg">';
+  for(var i=1;i<=M.pages;i++)h+='<img loading="'+(i<3?'eager':'lazy')+'" alt="Page '+i+'" src="'+b+'/'+i+'.webp">';
+  app.innerHTML=h+'</div>';scrollTo(0,0);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;var m=b.dataset.m;if(!app.querySelector('nav')&&S.mediums[m].pages)history.pushState({m:m},'');open_(m)});
+addEventListener('popstate',home);
+fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){S=d[id];if(!S)throw 0;home()}).catch(function(){app.innerHTML='<main>Could not load. Check your internet and open this again.</main>'});
+</script></body></html>

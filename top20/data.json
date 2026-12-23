@@ -1,0 +1,14 @@
+{
+  "maths": {
+    "name": "Maths",
+    "te": "గణితం",
+    "mediums": {
+      "tm": {
+        "pages": 6
+      },
+      "em": {
+        "pages": 6
+      }
+    }
+  }
+}
