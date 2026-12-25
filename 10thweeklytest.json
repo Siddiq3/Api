@@ -7,6 +7,14 @@
         {
             "title": "Physical Science",
             "url": "https://siddiq3.github.io/Api/top20/index.html?s=physics"
+        },
+        {
+            "title": "Biology",
+            "url": "https://siddiq3.github.io/Api/top20/index.html?s=biology"
+        },
+        {
+            "title": "Social Studies",
+            "url": "https://siddiq3.github.io/Api/top20/index.html?s=social"
         }
     ]
 }

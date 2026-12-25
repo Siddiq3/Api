@@ -22,5 +22,29 @@
         "pages": 9
       }
     }
+  },
+  "biology": {
+    "name": "Biology",
+    "te": "జీవశాస్త్రం",
+    "mediums": {
+      "tm": {
+        "pages": 7
+      },
+      "em": {
+        "pages": 7
+      }
+    }
+  },
+  "social": {
+    "name": "Social Studies",
+    "te": "సాంఘిక శాస్త్రం",
+    "mediums": {
+      "tm": {
+        "pages": 6
+      },
+      "em": {
+        "pages": 7
+      }
+    }
   }
 }
