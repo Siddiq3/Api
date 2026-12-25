@@ -10,5 +10,17 @@
         "pages": 6
       }
     }
+  },
+  "physics": {
+    "name": "Physical Science",
+    "te": "భౌతిక రసాయన శాస్త్రం",
+    "mediums": {
+      "tm": {
+        "pages": 9
+      },
+      "em": {
+        "pages": 9
+      }
+    }
   }
 }
