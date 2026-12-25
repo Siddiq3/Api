@@ -4,10 +4,10 @@
     "te": "గణితం",
     "mediums": {
       "tm": {
-        "pages": 6
+        "pages": 8
       },
       "em": {
-        "pages": 6
+        "pages": 8
       }
     }
   },
@@ -16,10 +16,10 @@
     "te": "భౌతిక రసాయన శాస్త్రం",
     "mediums": {
       "tm": {
-        "pages": 9
+        "pages": 12
       },
       "em": {
-        "pages": 9
+        "pages": 12
       }
     }
   },
@@ -40,7 +40,7 @@
     "te": "సాంఘిక శాస్త్రం",
     "mediums": {
       "tm": {
-        "pages": 6
+        "pages": 7
       },
       "em": {
         "pages": 7
@@ -70,7 +70,7 @@
     "te": "ఇంగ్లీష్",
     "mediums": {
       "all": {
-        "pages": 6
+        "pages": 7
       }
     }
   }
