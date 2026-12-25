@@ -1,6 +1,18 @@
 {
     "results": [
         {
+            "title": "Telugu",
+            "url": "https://siddiq3.github.io/Api/top20/index.html?s=telugu"
+        },
+        {
+            "title": "Hindi",
+            "url": "https://siddiq3.github.io/Api/top20/index.html?s=hindi"
+        },
+        {
+            "title": "English",
+            "url": "https://siddiq3.github.io/Api/top20/index.html?s=english"
+        },
+        {
             "title": "Maths",
             "url": "https://siddiq3.github.io/Api/top20/index.html?s=maths"
         },

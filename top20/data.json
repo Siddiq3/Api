@@ -46,5 +46,32 @@
         "pages": 7
       }
     }
+  },
+  "telugu": {
+    "name": "Telugu",
+    "te": "తెలుగు",
+    "mediums": {
+      "all": {
+        "pages": 7
+      }
+    }
+  },
+  "hindi": {
+    "name": "Hindi",
+    "te": "హిందీ",
+    "mediums": {
+      "all": {
+        "pages": 6
+      }
+    }
+  },
+  "english": {
+    "name": "English",
+    "te": "ఇంగ్లీష్",
+    "mediums": {
+      "all": {
+        "pages": 6
+      }
+    }
   }
 }
