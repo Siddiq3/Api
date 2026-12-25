@@ -1,30 +1,52 @@
 {
-    "results":[
-       {
-          "title":"MATHS BLUEPRINT",
-          "url":"https://drive.google.com/file/d/1JnEXkwce5ncKrHooU555x1yauRTLepNX/view?usp=sharing"
-       },
-       {
-          "title":"MATHS CHAPTERWISE WEIGHTAGE",
-          "url":"https://drive.google.com/file/d/1aJfuVHkk2t-9sZaQ0a6B2Lw5BpVfx4ZP/view?usp=sharing"
-       },
-       {
-          "title":"SCIENCE BLUEPRINT",
-          "url":"https://drive.google.com/file/d/1Xjs_6vn60ZgJtJ82CKyIYrjRZ7zKqUkm/view?usp=sharing"
-       },
-       {
-          "title":"SCIENCE CHAPTERWISE WEIGHTAGE",
-          "url":"https://drive.google.com/file/d/1PIjaAiAkohucN4pK_BOru2iJ2C8iWhcG/view?usp=sharing"
-       },
-       {
-          "title":"SOCIAL BLUEPRINT",
-          "url":"https://drive.google.com/file/d/1L3Gk7jyeWsj2oz00ImLA18GI6zmnI_O0/view?usp=sharing"
-       },
-       {
-          "title":"SOCIAL CHAPTERWISE WEIGHTAGE",
-          "url":"https://drive.google.com/file/d/1A7FNthRiPJipC9z5nrmFynoT5cGHItq1/view?usp=sharing"
-       }
-      
-      
-    ]
- }
+ "results": [
+  {
+   "title": "KANNADA 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/1e35c1cc-de74-11f1-ad44-0aa932765c8b"
+  },
+  {
+   "title": "ENGLISH 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/49de1658-de74-11f1-a1b4-0aa932765c8b"
+  },
+  {
+   "title": "HINDI 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/547ab882-de74-11f1-b417-0aa932765c8b"
+  },
+  {
+   "title": "MATHS 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/9c663fea-de74-11f1-9b5f-0aa932765c8b"
+  },
+  {
+   "title": "SCIENCE 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/a0a246f8-de74-11f1-b425-0aa932765c8b"
+  },
+  {
+   "title": "SOCIAL 2027 GOVT BLUEPRINT",
+   "url": "https://docs.aglasem.com/view/a60979b8-de74-11f1-b2a4-0aa932765c8b"
+  },
+  {
+   "title": "MATHS BLUEPRINT",
+   "url": "https://drive.google.com/file/d/1JnEXkwce5ncKrHooU555x1yauRTLepNX/view?usp=sharing"
+  },
+  {
+   "title": "MATHS CHAPTERWISE WEIGHTAGE",
+   "url": "https://drive.google.com/file/d/1aJfuVHkk2t-9sZaQ0a6B2Lw5BpVfx4ZP/view?usp=sharing"
+  },
+  {
+   "title": "SCIENCE BLUEPRINT",
+   "url": "https://drive.google.com/file/d/1Xjs_6vn60ZgJtJ82CKyIYrjRZ7zKqUkm/view?usp=sharing"
+  },
+  {
+   "title": "SCIENCE CHAPTERWISE WEIGHTAGE",
+   "url": "https://drive.google.com/file/d/1PIjaAiAkohucN4pK_BOru2iJ2C8iWhcG/view?usp=sharing"
+  },
+  {
+   "title": "SOCIAL BLUEPRINT",
+   "url": "https://drive.google.com/file/d/1L3Gk7jyeWsj2oz00ImLA18GI6zmnI_O0/view?usp=sharing"
+  },
+  {
+   "title": "SOCIAL CHAPTERWISE WEIGHTAGE",
+   "url": "https://drive.google.com/file/d/1A7FNthRiPJipC9z5nrmFynoT5cGHItq1/view?usp=sharing"
+  }
+ ]
+}
