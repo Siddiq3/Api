@@ -1,33 +1,28 @@
-
 {
     "results": [
         {
             "telugu": "https://drive.google.com/file/d/1Uv_hVF_jbP-tlcuZOTIkCUxik6GRqdek/view?usp=share_link",
-     "english": "https://drive.google.com/file/d/1kFiii-FX0MR0o1X7aJslF9bUcgAjscyf/view?usp=share_link",
+            "english": "https://drive.google.com/file/d/1kFiii-FX0MR0o1X7aJslF9bUcgAjscyf/view?usp=share_link",
             "hindi": "https://drive.google.com/file/d/1nfNJ-KgONuhtABPEcuGiyvB5WmeqIaRs/view?usp=share_link",
             "mathse": "https://drive.google.com/file/d/10AxSABq4pzeQNw59mzDxjGZwBVJ2_hUK/view?usp=share_link",
             "mathst": "https://drive.google.com/file/d/1dAs006A3c8OHtvko4E_00Qby67aXEXH-/view?usp=share_link",
             "phyt": "https://drive.google.com/file/d/1EfxnvNuy5soLxLlgWEA7qNI1GC_toNl8/view?usp=share_link",
-            "phye":"https://drive.google.com/file/d/1QoSGI1KWGgy9REPgzCABg1ajSZEnExcY/view?usp=share_link",
-           "nst":"https://drive.google.com/file/d/1BeuQwpHBv7gbsGZ998xeR3-d9rlEafIX/view?usp=share_link",
-           "nse":"https://drive.google.com/file/d/1BeuQwpHBv7gbsGZ998xeR3-d9rlEafIX/view?usp=share_link",
-          "soct":"https://drive.google.com/file/d/1MeHgIJVrnGH457kQlxpCIBY2W9JGaSwn/view?usp=share_link",
-           "soce":"https://drive.google.com/file/d/1MeHgIJVrnGH457kQlxpCIBY2W9JGaSwn/view?usp=share_link",
-            
-             "teluguts": "https://drive.google.com/file/d/1iDX8qsp-fRtLZS5tX75Da5djFJfYFy8b/view?usp=share_link",
-     "hindits": "https://drive.google.com/file/d/1yyFiKqkpK-RZXd58TFJ1RRqmBo5kN4Fk/view?usp=share_link",
-            "englishts": "https://drive.google.com/file/d/1FpGL2xDmqCOGxH2Sm5qdxQtg-o8nkrto/view?usp=share_link",
-            "mathsets": "https://drive.google.com/file/d/1uLXxkT1U10KgWlkDOAc3adeNfV_-g8ug/view?usp=share_link",
-            "mathstts": "https://drive.google.com/file/d/1eEyeoYvJ7-GkPyavISR3CbyaYtuPWj5v/view?usp=share_link",
-            "phytts": "https://drive.google.com/file/d/18ssc-bqhg7fwGs3aq4i1OHNoVYvISGdp/view?usp=share_link",
-            "phyets":"https://drive.google.com/file/d/1C9JGENpLldk-cqDRhI8F81yHq8FEevZY/view?usp=share_link",
-           "nstts":"https://drive.google.com/file/d/1xxN1mfennzs9S8ZS9K6rror--QQDPaVV/view?usp=share_link",
-           "nsets":"https://drive.google.com/file/d/1OGN_Exswnu4dWKUQ2oM60CF5obNulQs-/view?usp=share_link",
-          "soctts":"https://drive.google.com/file/d/1lf2C_27cN5woAzXGXVzrMRP767Dn6jVo/view?usp=share_link",
-           "socets":"https://drive.google.com/file/d/1GKIPUcc6r2WgL2_WkLN5oYhcVwM96IyI/view?usp=share_link"
-           
-           
-            
+            "phye": "https://drive.google.com/file/d/1QoSGI1KWGgy9REPgzCABg1ajSZEnExcY/view?usp=share_link",
+            "nst": "https://drive.google.com/file/d/1BeuQwpHBv7gbsGZ998xeR3-d9rlEafIX/view?usp=share_link",
+            "nse": "https://drive.google.com/file/d/1BeuQwpHBv7gbsGZ998xeR3-d9rlEafIX/view?usp=share_link",
+            "soct": "https://drive.google.com/file/d/1MeHgIJVrnGH457kQlxpCIBY2W9JGaSwn/view?usp=share_link",
+            "soce": "https://drive.google.com/file/d/1MeHgIJVrnGH457kQlxpCIBY2W9JGaSwn/view?usp=share_link",
+            "teluguts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=telugu",
+            "hindits": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=hindi",
+            "englishts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=english",
+            "mathsets": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=maths-em",
+            "mathstts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=maths-tm",
+            "phytts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=physics-tm",
+            "phyets": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=physics-em",
+            "nstts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=biology-tm",
+            "nsets": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=biology-em",
+            "soctts": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=social-tm",
+            "socets": "https://siddiq3.github.io/Api/ts10/index.html?v=plan&s=social-em"
         }
     ]
 }

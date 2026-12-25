@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "question": "Which number is irrational? / కింది వాటిలో కరణీయ సంఖ్య ఏది?",
+      "correct_answer": "√7",
+      "incorrect_answers": [
+        "√9",
+        "0.25",
+        "22/7"
+      ]
+    },
+    {
+      "question": "If n(A) = 7, n(B) = 5 and n(A∩B) = 2, then n(A∪B) = ?",
+      "correct_answer": "10",
+      "incorrect_answers": [
+        "12",
+        "14",
+        "5"
+      ]
+    },
+    {
+      "question": "The 10th term of the AP 3, 7, 11, ... is / 3, 7, 11, ... అంకశ్రేఢిలో 10వ పదం",
+      "correct_answer": "39",
+      "incorrect_answers": [
+        "43",
+        "35",
+        "40"
+      ]
+    },
+    {
+      "question": "The value of sin 30° + cos 60° is / sin 30° + cos 60° విలువ",
+      "correct_answer": "1",
+      "incorrect_answers": [
+        "0",
+        "1/2",
+        "√3"
+      ]
+    },
+    {
+      "question": "The probability of a sure event is / ఖచ్చిత ఘటన సంభావ్యత",
+      "correct_answer": "1",
+      "incorrect_answers": [
+        "0",
+        "1/2",
+        "2"
+      ]
+    },
+    {
+      "question": "The pH of a neutral solution at 25°C is / 25°C వద్ద తటస్థ ద్రావణం pH",
+      "correct_answer": "7",
+      "incorrect_answers": [
+        "0",
+        "1",
+        "14"
+      ]
+    },
+    {
+      "question": "The SI unit of electric resistance is / విద్యుత్ నిరోధానికి SI ప్రమాణం",
+      "correct_answer": "Ohm",
+      "incorrect_answers": [
+        "Volt",
+        "Ampere",
+        "Watt"
+      ]
+    },
+    {
+      "question": "The functional unit of the kidney is / మూత్రపిండం క్రియాత్మక ప్రమాణం",
+      "correct_answer": "Nephron",
+      "incorrect_answers": [
+        "Neuron",
+        "Alveolus",
+        "Villus"
+      ]
+    },
+    {
+      "question": "Which blood vessel carries blood from the heart to the lungs? / గుండె నుండి ఊపిరితిత్తులకు రక్తాన్ని తీసుకెళ్లేది",
+      "correct_answer": "Pulmonary artery",
+      "incorrect_answers": [
+        "Pulmonary vein",
+        "Aorta",
+        "Vena cava"
+      ]
+    },
+    {
+      "question": "In which year was Telangana state formed? / తెలంగాణ రాష్ట్రం ఏ సంవత్సరంలో ఏర్పడింది?",
+      "correct_answer": "2014",
+      "incorrect_answers": [
+        "1956",
+        "1969",
+        "2009"
+      ]
+    },
+    {
+      "question": "Who was the chairman of the Drafting Committee of the Constitution? / రాజ్యాంగ ముసాయిదా కమిటీ అధ్యక్షుడు",
+      "correct_answer": "B.R. Ambedkar",
+      "incorrect_answers": [
+        "Rajendra Prasad",
+        "Jawaharlal Nehru",
+        "Vallabhbhai Patel"
+      ]
+    }
+  ]
+}

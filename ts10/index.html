@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>StudyGarage TS 10th 2027</title>
+<!-- ?v=plan|imp|bp|pp & s=maths-em. All text is in data.json -->
+<style>
+*{box-sizing:border-box;margin:0}body{background:#F6F1E7;color:#1D2A24;font:500 16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#14342A;color:#F4EFE2;padding:20px}h1{font-size:22px;line-height:1.35}header p{color:#F2B632;font-weight:600;margin-top:4px}
+main{padding:16px;display:grid;gap:12px}.c{background:#FFFCF5;border:1px solid #1d2a241f;border-radius:16px;padding:16px}
+h2{font-size:18px;line-height:1.4}h3{font-size:16px;line-height:1.45}.s{color:#5F6A63;font-size:14px}
+a.b,button{font:700 16px/1.4 system-ui,sans-serif;display:block;width:100%;text-align:left;text-decoration:none;border:0;border-radius:14px;padding:15px 16px;color:#F4EFE2;background:#17694F}a.b small{display:block;font-weight:500;font-size:14px}a.g{background:#F2B632;color:#14342A}a.o{background:#E6DDCB;color:#1D2A24}
+ol{padding-left:22px;margin-top:8px}li{margin:7px 0}table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:9px 4px;border-top:1px solid #1d2a241f}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.t{display:flex;gap:8px}.t button{text-align:center;padding:12px 6px;background:#E6DDCB;color:#1D2A24}.t .on{background:#F2B632;color:#14342A}
+.now{border:2px solid #F2B632}.ex{background:#F2B632}.ex .s{color:#14342A}summary{font-weight:700;cursor:pointer}.w{white-space:nowrap}
+</style></head><body><div id="app"><main>Loading...</main></div>
+<script>
+var app=document.getElementById('app'),q=new URLSearchParams(location.search),v=q.get('v')||'plan',key=q.get('s')||'maths-em',id=key.split('-')[0],md=key.split('-')[1]||'all',D,S,M,all=false,past=false;
+var tm=md=='tm',L=function(e,t){return tm?t:e};
+var MN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),DN='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+function dt(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function fd(s){var d=dt(s);return '<span class="w">'+DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()]+'</span>'}
+function today(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+function nm(o){return L(o.en,o.te)}
+function gv(u){return /\.pdf$/.test(u)?'https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(u):u}
+function btn(u,a,b,c){return '<a class="b '+(c||'')+'" href="'+gv(u)+'">'+a+(b?'<small>'+b+'</small>':'')+'</a>'}
+function head(t){var n=Math.round((dt(S.exam)-dt(today()))/864e5);return '<header><h1>'+nm(S)+': '+t+'</h1><p>'+L('Exam','పరీక్ష')+': '+fd(S.exam)+' 2027, 9:30 AM'+(n>0?' ('+n+L(' days left',' రోజులు ఉన్నాయి')+')':'')+'</p></header>'}
+function item(i){return '<li><b>'+nm(D.subjects[i[0]])+'</b>: '+L(i[1],i[2])+'</li>'}
+function day(d,now){return '<div class="c '+(now?'now ':'')+(d.ph==5?'ex':'')+'"><h3>'+(now?L('Today','ఈ రోజు')+', ':'')+fd(d.d)+'</h3><ol style="list-style:none;padding:0">'+d.i.filter(function(i){return all||now||i[0]==id}).map(item).join('')+'</ol></div>'}
+var PH={1:['Round 1: finish and learn every chapter','మొదటి రౌండ్: ప్రతి పాఠం పూర్తి చేయండి'],2:['Round 2: revise every chapter','రెండో రౌండ్: ప్రతి పాఠం పునశ్చరణ'],3:['Round 3: full papers','మూడో రౌండ్: పూర్తి పేపర్లు'],4:['Exam days','పరీక్షల రోజులు'],5:['Exam days','పరీక్షల రోజులు']};
+function plan(){
+ var t=today(),h=head(L('Daily Action Plan','రోజువారీ యాక్షన్ ప్లాన్')),cur=D.days.filter(function(d){return d.d==t})[0],lp='';
+ h+='<main>'+(cur?day(cur,1):'')+'<div class="t"><button data-a="0" class="'+(all?'':'on')+'">'+nm(S)+'</button><button data-a="1" class="'+(all?'on':'')+'">'+L('All subjects','అన్ని సబ్జెక్టులు')+'</button></div>';
+ D.days.forEach(function(d){if(d.d<=t||!(all||d.i.some(function(i){return i[0]==id})))return;var p=PH[d.ph][0];if(p!=lp){h+='<h2>'+L(PH[d.ph][0],PH[d.ph][1])+'</h2>';lp=p}h+=day(d)});
+ return h+'<p class="s">'+L('Plan made by StudyGarage using SCERT chapters and the 2027 timetable. Schools finish the syllabus by 10 January, and pre-finals are in February or March. If your school gives a different date, follow your school.','SCERT పాఠాలు, 2027 టైమ్‌టేబుల్ ఆధారంగా StudyGarage తయారు చేసిన ప్లాన్. పాఠశాలల్లో సిలబస్ జనవరి 10 లోపు పూర్తవుతుంది, ప్రీ-ఫైనల్ పరీక్షలు ఫిబ్రవరి లేదా మార్చిలో ఉంటాయి. మీ పాఠశాల వేరే తేదీ చెబితే అదే పాటించండి.')+'</p></main>'}
+function imp(){
+ var h=head(L('Important Questions','ముఖ్యమైన ప్రశ్నలు'))+'<main><div class="c"><h2>'+L('Practise these first','ముందుగా ఇవి సాధన చేయండి')+'</h2><p>'+L(S.focus[0],S.focus[1])+'</p></div>'+btn(M.book,L('Open Abhyasa Deepika','అభ్యాస దీపిక తెరవండి'),L('SCERT practice book. Page numbers below are from this book','SCERT సాధన పుస్తకం. కింది పేజీ నంబర్లు ఈ పుస్తకానివి'),'g');
+ if(!S.chapters[0].q)h+='<div class="c"><h2>For every lesson, practise</h2><ol><li>Poet or author introduction</li><li>Main points of the lesson in your own words</li><li>Short and long answers</li><li>Word meanings and grammar</li><li>One seen passage and one unseen passage</li></ol></div>';
+ S.chapters.forEach(function(c,i){h+='<div class="c"><h3>'+(id=='english'?'':(i+1)+'. ')+nm(c)+'</h3><p class="s">'+L('Page ','పేజీ ')+c.p+'</p>'+(c.q?'<ol>'+c.q.map(function(x){return '<li>'+L(x[0],x[1])+'</li>'}).join('')+'</ol>':'')+'</div>'});
+ return h+'<p class="s">'+(S.chapters[0].q?L('Practice questions made by StudyGarage from SCERT chapters. They are not leaked or guaranteed exam questions.','SCERT పాఠాల ఆధారంగా StudyGarage తయారు చేసిన సాధన ప్రశ్నలు. ఇవి పరీక్షలో తప్పకుండా వస్తాయని హామీ లేదు.'):'Lessons and page numbers are from the SCERT Abhyasa Deepika.')+'</p></main>'}
+function bp(){
+ var h=head(L('Blueprint and Exam Dates','బ్లూప్రింట్, పరీక్ష తేదీలు'))+'<main>';
+ h+='<div class="c"><h2>'+L('2027 exam timetable','2027 పరీక్షల టైమ్‌టేబుల్')+'</h2><table>'+Object.keys(D.subjects).map(function(k){return D.subjects[k]}).sort(function(a,b){return a.exam<b.exam?-1:1}).map(function(o){return '<tr><td>'+nm(o)+'<div class="s">9:30 AM - '+(o.marks==40?'11:00 AM':'12:30 PM')+'</div></td><td>'+fd(o.exam)+'</td></tr>'}).join('')+'</table><p class="s">'+L('Telugu as First Language, Hindi as Second Language. Check your hall ticket for your final dates.','తెలుగు ప్రథమ భాష, హిందీ ద్వితీయ భాష. తుది తేదీల కోసం మీ హాల్ టికెట్ చూడండి.')+'</p></div>';
+ h+='<div class="c"><h2>'+L('Public exam: ','పబ్లిక్ పరీక్ష: ')+S.marks+L(' marks',' మార్కులు')+'</h2>'+(S.pattern?'<table>'+S.pattern.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>':'')+'<p class="s">'+L('Pattern from the 80-mark model paper blueprint. Internal marks are separate.','80 మార్కుల మోడల్ పేపర్ బ్లూప్రింట్ నుండి. ఇంటర్నల్ మార్కులు వేరు.')+'</p></div>'+btn(M.blue,L('Open the blueprint PDF','బ్లూప్రింట్ PDF తెరవండి'),L('Marks by skill','నైపుణ్యాల వారీగా మార్కులు'),'g');
+ h+='<div class="c"><h2>'+L('Chapters in the exam','పరీక్షలో ఉన్న పాఠాలు')+'</h2><ol'+(id=='english'?' style="list-style:none;padding:0"':'')+'>'+S.chapters.map(function(c){return '<li>'+nm(c)+'</li>'}).join('')+'</ol></div>';
+ return h+'</main>'}
+function pp(){
+ return head(L('Practice Papers','ప్రాక్టీస్ పేపర్లు'))+'<main>'+btn(M.sa[0],L('SA-1 model paper 2026-27, Set A','SA-1 మోడల్ పేపర్ 2026-27, సెట్ A'),L('New pattern, first-half chapters','కొత్త నమూనా, మొదటి సగం పాఠాలు'),'g')+btn(M.sa[1],L('SA-1 model paper 2026-27, Set B','SA-1 మోడల్ పేపర్ 2026-27, సెట్ B'),L('New pattern, first-half chapters','కొత్త నమూనా, మొదటి సగం పాఠాలు'),'g')+(M.old?btn(M.old,L('Pre-final paper 2021-22','ప్రీ-ఫైనల్ పేపర్ 2021-22'),L('Old pattern. Use for extra practice only','పాత నమూనా. అదనపు సాధన కోసం మాత్రమే'),'o'):'')+'<p class="s">'+L('SA-1 papers are by educationobserver.com. They are not official board papers. More 80-mark papers are under Model and SA-1 Papers.','SA-1 పేపర్లు educationobserver.com తయారు చేసినవి. ఇవి బోర్డు అధికారిక పేపర్లు కావు. మరిన్ని 80 మార్కుల పేపర్లు Model and SA-1 Papers లో ఉన్నాయి.')+'</p></main>'}
+function draw(){app.innerHTML={plan:plan,imp:imp,bp:bp,pp:pp}[v]()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b){all=b.dataset.a=='1';var y=scrollY;draw();scrollTo(0,y)}});
+fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;S=d.subjects[id];M=S&&S.m[md];if(!M)throw 0;draw()}).catch(function(){app.innerHTML='<main>Could not load. Check your internet and open this again.</main>'});
+</script></body></html>
