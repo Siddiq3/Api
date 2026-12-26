@@ -7,8 +7,22 @@
         "route + params instead of url: opens an app screen, e.g. {\"title\":\"Blueprint\",\"route\":\"apblueprint1\"}.",
         "added: YYYY-MM-DD, shows a 'New' badge for 7 days. from / until: YYYY-MM-DD, shown only between these dates.",
         "Inside any list (also the subject lists like 10thimpme.json) an item may have section: \"FA3 exam\" to show under its own heading at the top, plus te / added / until.",
-        "Example spotlight: {\"title\":\"FA3 model papers with answers\",\"te\":\"FA3 మోడల్ పేపర్లు జవాబులతో\",\"sub\":\"All subjects\",\"url\":\"https://siddiq3.github.io/Api/ssc27/fa3.json\",\"added\":\"2027-01-05\",\"until\":\"2027-02-28\"}"
+        "tile instead of url/route: a spotlight card that opens an existing papers-grid tile and uses its name, e.g. {\"tile\":\"fa3\",\"sub\":\"...\"}. Tile ids: impq, ssc2023papers, modelpapers, apblue, dailytest, weeklytest, fa1, fa2, sa1, fa3, fa4, revision, prefinal, textbook, quiztest, videos10th, polycet. A tile shows only while its label in Cardapi.json is not empty.",
+        "pin: tile ids that go first in the papers grid, e.g. [\"fa3\"]; after FA3, give 'revision' a label in Cardapi.json and set pin [\"revision\"] and spotlight tile \"revision\".",
+        "Example spotlight with its own list: {\"title\":\"FA3 model papers with answers\",\"te\":\"FA3 మోడల్ పేపర్లు జవాబులతో\",\"sub\":\"All subjects\",\"url\":\"https://siddiq3.github.io/Api/ssc27/fa3.json\",\"added\":\"2027-01-05\",\"until\":\"2027-02-28\"}"
     ],
-    "spotlight": [],
+    "spotlight": [
+        {
+            "tile": "fa3",
+            "title": "FA3 model papers",
+            "te": "FA3 మోడల్ పేపర్లు",
+            "sub": "FA3 exam is next · papers for all subjects",
+            "teSub": "తర్వాత FA3 పరీక్ష · అన్ని సబ్జెక్టుల పేపర్లు",
+            "icon": "document-text"
+        }
+    ],
+    "pin": [
+        "fa3"
+    ],
     "tiles": []
 }
