@@ -1,0 +1,14 @@
+{
+    "_help": [
+        "AP SSC 2027 home, read by the app on every start (no app update needed). Empty lists show nothing.",
+        "spotlight: big marigold cards at the top of the AP 10th home. tiles: extra tiles at the start of 'Papers, tests and videos'.",
+        "Item fields: title (English), te (Telugu title, optional), sub / teSub (one line under a spotlight title, optional), icon (Ionicons name, optional).",
+        "url: a .json list ({\"results\":[items]}) opens as a list screen; a .pdf or any web link opens in the reader.",
+        "route + params instead of url: opens an app screen, e.g. {\"title\":\"Blueprint\",\"route\":\"apblueprint1\"}.",
+        "added: YYYY-MM-DD, shows a 'New' badge for 7 days. from / until: YYYY-MM-DD, shown only between these dates.",
+        "Inside any list (also the subject lists like 10thimpme.json) an item may have section: \"FA3 exam\" to show under its own heading at the top, plus te / added / until.",
+        "Example spotlight: {\"title\":\"FA3 model papers with answers\",\"te\":\"FA3 మోడల్ పేపర్లు జవాబులతో\",\"sub\":\"All subjects\",\"url\":\"https://siddiq3.github.io/Api/ssc27/fa3.json\",\"added\":\"2027-01-05\",\"until\":\"2027-02-28\"}"
+    ],
+    "spotlight": [],
+    "tiles": []
+}
