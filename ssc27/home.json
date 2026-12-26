@@ -5,7 +5,7 @@
         "Item fields: title (English), te (Telugu title, optional), sub / teSub (one line under a spotlight title, optional), icon (Ionicons name, optional).",
         "url: a .json list ({\"results\":[items]}) opens as a list screen; a .pdf or any web link opens in the reader.",
         "route + params instead of url: opens an app screen, e.g. {\"title\":\"Blueprint\",\"route\":\"apblueprint1\"}.",
-        "added: YYYY-MM-DD, shows a 'New' badge for 7 days. from / until: YYYY-MM-DD, shown only between these dates.",
+        "new: true shows a 'New' badge until you remove it; or added: YYYY-MM-DD shows it for 7 days from that date. from / until: YYYY-MM-DD, shown only between these dates.",
         "Inside any list (also the subject lists like 10thimpme.json) an item may have section: \"FA3 exam\" to show under its own heading at the top, plus te / added / until.",
         "tile instead of url/route: a spotlight card that opens an existing papers-grid tile and uses its name, e.g. {\"tile\":\"fa3\",\"sub\":\"...\"}. Tile ids: impq, ssc2023papers, modelpapers, apblue, dailytest, weeklytest, fa1, fa2, sa1, fa3, fa4, revision, prefinal, textbook, quiztest, videos10th, polycet. A tile shows only while its label in Cardapi.json is not empty.",
         "pin: tile ids that go first in the papers grid, e.g. [\"fa3\"]; after FA3, give 'revision' a label in Cardapi.json and set pin [\"revision\"] and spotlight tile \"revision\".",
@@ -18,7 +18,8 @@
             "te": "FA3 మోడల్ పేపర్లు",
             "sub": "FA3 exam is next · papers for all subjects",
             "teSub": "తర్వాత FA3 పరీక్ష · అన్ని సబ్జెక్టుల పేపర్లు",
-            "icon": "document-text"
+            "icon": "document-text",
+            "new": true
         }
     ],
     "pin": [
