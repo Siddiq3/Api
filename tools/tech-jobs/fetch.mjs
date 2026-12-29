@@ -9,6 +9,7 @@ const OUT = here("../../tech-jobs.json");
 const DRY = process.argv.includes("--dry-run");
 const MAX_JOBS = 250;
 const KEEP_DAYS = 3;
+const WORKDAY_PAUSE_MS = 1200;
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
 
@@ -60,7 +61,7 @@ const get = async (url, body) => {
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(30000),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
   return response.json();
 };
 
@@ -88,13 +89,15 @@ const ATS = {
     const tenant = host.split(".")[0];
     const base = `https://${host}.myworkdayjobs.com/wday/cxs/${tenant}/${site}`;
     const found = new Map();
-    for (const searchText of ["intern India", "graduate trainee India", "associate software engineer India", "apprentice India"]) {
+    for (const searchText of ["intern India", "graduate trainee India", "associate software engineer India"]) {
+      await wait(WORKDAY_PAUSE_MS);
       const page = await get(`${base}/jobs`, { appliedFacets: {}, limit: 20, offset: 0, searchText });
       for (const item of page.jobPostings || []) if (item.externalPath) found.set(item.externalPath, item);
     }
-    const picked = [...found.values()].filter((item) => looksEntry(item.title) && (/^\d+ locations?$/i.test(item.locationsText || "") || indiaPlaces([item.locationsText, item.externalPath.replace(/-/g, " ")]).length)).slice(0, 25);
+    const picked = [...found.values()].filter((item) => looksEntry(item.title) && (/^\d+ locations?$/i.test(item.locationsText || "") || indiaPlaces([item.locationsText, item.externalPath.replace(/-/g, " ")]).length)).slice(0, 12);
     const jobs = [];
     for (const item of picked) {
+      await wait(WORKDAY_PAUSE_MS);
       const info = (await get(`${base}${item.externalPath}`)).jobPostingInfo;
       if (!info || info.canApply === false) continue;
       jobs.push({
@@ -119,17 +122,39 @@ const ATS = {
 
 const { boards } = readJson(here("./boards.json"), { boards: [] });
 const old = readJson(OUT, { jobs: [] });
-const results = await Promise.all(
-  boards.map(async (board) => {
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const read = async (board) => {
     try {
       const raw = await ATS[board.ats](board);
       const jobs = raw.map((item) => toJob(item, now)).filter(Boolean);
       return { board, total: raw.length, jobs };
     } catch (error) {
-      return { board, error: error.message };
+      return { board, error: error.message, status: error.status };
     }
-  })
-);
+};
+
+// Workday serves every company from the same place and limits how fast it is read:
+// one company at a time with a pause between requests, and no more today once it says to slow down twice.
+const readWorkday = async (list) => {
+  const out = [];
+  let refused = 0;
+  for (const board of list) {
+    if (refused >= 2) {
+      out.push({ board, error: "skipped, Workday asked to slow down" });
+      continue;
+    }
+    const result = await read(board);
+    if (result.status === 429) {
+      refused += 1;
+      await wait(60000);
+    }
+    out.push(result);
+  }
+  return out;
+};
+
+const isWorkday = (board) => board.ats === "workday";
+const results = (await Promise.all([Promise.all(boards.filter((board) => !isWorkday(board)).map(read)), readWorkday(boards.filter(isWorkday))])).flat();
 
 for (const { board, total, jobs, error } of results) console.log(`${error ? "FAIL" : "ok  "} ${board.ats}/${board.slug}: ${error || `${jobs.length} fresher openings in India of ${total}`}`);
 

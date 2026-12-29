@@ -54,14 +54,17 @@ export const experience = (text) => {
 
 const FIELDS = [
   ["testing", /\b(qa|sdet|test(er|ing)?|quality (assurance|engineer|analyst))\b/i],
-  ["data", /\b(data|analytics|machine learning|ml|ai|business intelligence|bi)\b/i],
+  ["data", /\b(data(?! cent)|analytics|machine learning|ml|ai|business intelligence|bi)\b/i],
   ["support", /\b(support|help ?desk|system admin\w*|sysadmin|network|noc|infrastructure operations)\b/i],
   ["software", /\b(software|sde|swe|developer|development engineer|front[- ]?end|back[- ]?end|full[- ]?stack|android|ios|web|devops|sre|site reliability|cloud|security engineer|engineering|platform|firmware|embedded|graduate engineer|engineer)\b/i],
   ["business", /\b(business|product|sales|marketing|growth|hr|human resources|talent|recruit\w*|people|finance|account\w*|operations|strategy|customer|partnerships?|consult\w*|program|content|social media|founder'?s office|risk|compliance|audit|project)\b/i],
 ];
 const PEOPLE = /\b(people|hr|human resources|talent|recruit\w*)\b/i;
 const NOT_OURS = /\b(delivery (boy|partner)|driver|warehouse|picker|field sales|telecaller|housekeeping|security guard)\b/i;
-export const fieldOf = (title) => (NOT_OURS.test(title) ? null : PEOPLE.test(title) ? "business" : (FIELDS.find(([, pattern]) => pattern.test(title)) || [null])[0]);
+const fieldIn = (title) => (NOT_OURS.test(title) ? null : PEOPLE.test(title) ? "business" : (FIELDS.find(([, pattern]) => pattern.test(title)) || [null])[0]);
+
+// "SDE Intern, University Talent Acquisition" is a software job: the part before the comma decides.
+export const fieldOf = (title) => (NOT_OURS.test(title) ? null : fieldIn(title.split(",")[0]) || fieldIn(title));
 
 const CS_WORDS = /computer (science|engineering|applications?)|information technology|software engineering/i;
 const isCs = (line) => CS_WORDS.test(line) || /\bCSE?\b|\bIT\b/.test(line);
@@ -98,19 +101,22 @@ export const requirements = (text) => {
   const degreeLines = [];
   let cs = false;
   let any = false;
+  let open = false;
   for (const line of lines) {
     if (line.length > 600) continue;
     const ids = COURSE_PATTERNS.filter(([id, pattern]) => hasCourse(line, id, pattern)).map(([id]) => id);
     if (!ids.length && !DEGREE_WORD.test(line)) continue;
     // "Bachelor's in Computer Science" is the common form without a course name.
     const csDegree = !ABBREVIATION.test(line) && /\b(degree|bachelor'?s?|pursuing|graduat\w+)\b/i.test(line) && isCs(line);
-    // "Bachelor's or Master's degree" with no subject is open to every degree.
-    const openBachelor = /\bbachelor'?s?\b/i.test(line) && !isCs(line) && !ids.some((id) => BACHELORS.includes(id));
-    if (ids.length || csDegree || openBachelor || ANY.test(line)) {
+    const bachelor = /\bbachelor'?s?\b/i.test(line) && !isCs(line) && !ids.some((id) => BACHELORS.includes(id));
+    // "Bachelor's or Master's degree" with no subject is open to every degree. "Bachelor's degree in Commerce" is not.
+    const openBachelor = bachelor && !/\b(bachelor'?s?|master'?s?|degree)( degree)?,? (in|of) /i.test(line);
+    if (ids.length || csDegree || bachelor || ANY.test(line)) {
       ids.forEach((id) => named.add(id));
       if (csDegree) ["btech", "bca", "bsc", "mca", "mtech"].forEach((id) => fromField.add(id));
       if (isCs(line)) cs = true;
-      if (openBachelor || ANY.test(line)) any = true;
+      if (ANY.test(line)) any = true;
+      if (openBachelor) open = true;
       degreeLines.push(line);
     }
     if (/\b(batch|graduat\w+|pass(ing|ed)?[- ]?outs?|class of)\b/i.test(line)) {
@@ -119,6 +125,8 @@ export const requirements = (text) => {
   }
   // A posting for MBA students may also mention a technical degree; the course it names is the rule.
   if (![...named].some((id) => POSTGRADUATE.includes(id))) fromField.forEach((id) => named.add(id));
+  // One line naming Computer Science is the rule, even if another line only says "bachelor's degree".
+  if (open && !cs) any = true;
   const asks = degreeLines[0] || null;
   return {
     courses: [...(any ? ["any"] : []), ...named],
@@ -127,7 +135,7 @@ export const requirements = (text) => {
     // "Preferred" or "or related": a different course is told to check, not that it is ruled out.
     flexible: degreeLines.length > 0 && degreeLines.some((line) => SOFT.test(line)),
     batch: [...batch].sort(),
-    premier: lines.some((line) => line.length <= 600 && COLLEGE.test(line)),
+    premier: lines.some((line) => line.length <= 600 && COLLEGE.test(line) && !/\b(found(ed|ers?)|alumni|our team|backed)\b/i.test(line)),
     // The company's own words, short, so the student can see the rule itself.
     asks: asks && asks.length > 180 ? `${asks.slice(0, 177).trim()}...` : asks,
   };

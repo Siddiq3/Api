@@ -36,6 +36,11 @@ const hr = requirements("Bachelor's or Master's degree (MBA/PGDM in HR preferred
 assert.deepEqual([hr.courses, hr.flexible], [["any", "mba"], true]);
 const pm = requirements("Enrolled in a premier MBA program (IIM, ISB)\nA bachelor's degree in Computer Science helps");
 assert.deepEqual([pm.courses, pm.premier], [["mba"], true]);
+assert.deepEqual(requirements("Bachelor's degree in Commerce, Accounting or Finance").courses, []);
+assert.deepEqual(requirements("Bachelor's degree").courses, ["any"]);
+assert.ok(!requirements("Bachelor's degree in Computer Science\nA bachelor's degree").courses.includes("any"));
+assert.equal(requirements("Founded by IIT graduates").premier, false);
+assert.equal(fieldOf("SDE I Intern, Amazon University Talent Acquisition"), "software");
 assert.equal(fieldOf("People Support Associate"), "business");
 
 assert.equal(toJob(raw(), now).type, "internship");
