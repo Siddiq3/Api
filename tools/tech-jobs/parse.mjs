@@ -35,6 +35,9 @@ const SENIOR = /\b(senior|sr|lead|principal|staff|manager|director|head|architec
 const INTERN = /\b(intern|interns|internship)\b/i;
 const ENTRY = /\b(trainee|fresher|freshers|apprentice|new grad|new graduate|graduate|university grad|campus|early career|entry[- ]level)\b/i;
 
+// Used before a posting is opened, where only its title is known.
+export const looksEntry = (title = "") => INTERN.test(title) || ENTRY.test(title) || (/\b(associate|junior|engineer i|developer i|analyst i)\b/i.test(title) && !SENIOR.test(title));
+
 // The lowest experience the posting asks for, in years, or null when it does not say.
 export const experience = (text) => {
   if (/\b(freshers?|no (prior |previous |work )?experience (is )?(required|needed|necessary))\b/i.test(text)) return { min: 0, max: null };
@@ -56,8 +59,9 @@ const FIELDS = [
   ["software", /\b(software|sde|swe|developer|development engineer|front[- ]?end|back[- ]?end|full[- ]?stack|android|ios|web|devops|sre|site reliability|cloud|security engineer|engineering|platform|firmware|embedded|graduate engineer|engineer)\b/i],
   ["business", /\b(business|product|sales|marketing|growth|hr|human resources|talent|recruit\w*|people|finance|account\w*|operations|strategy|customer|partnerships?|consult\w*|program|content|social media|founder'?s office|risk|compliance|audit|project)\b/i],
 ];
+const PEOPLE = /\b(people|hr|human resources|talent|recruit\w*)\b/i;
 const NOT_OURS = /\b(delivery (boy|partner)|driver|warehouse|picker|field sales|telecaller|housekeeping|security guard)\b/i;
-export const fieldOf = (title) => (NOT_OURS.test(title) ? null : (FIELDS.find(([, pattern]) => pattern.test(title)) || [null])[0]);
+export const fieldOf = (title) => (NOT_OURS.test(title) ? null : PEOPLE.test(title) ? "business" : (FIELDS.find(([, pattern]) => pattern.test(title)) || [null])[0]);
 
 const CS_WORDS = /computer (science|engineering|applications?)|information technology|software engineering/i;
 const isCs = (line) => CS_WORDS.test(line) || /\bCSE?\b|\bIT\b/.test(line);
@@ -81,46 +85,51 @@ const hasCourse = (line, id, pattern) => {
   return pattern.test(line.replace(/\b(be|Be|me|Me)\b/g, "_"));
 };
 
+const COLLEGE = /\b(IITs?|NITs?|IIITs?|IIMs?|ISB|premier (institut\w*|college\w*|mba|b-school\w*|engineering)|tier[- ]?(1|one|i)\b|top[- ]tier (institut\w*|college\w*|universit\w*))/i;
+const SOFT = /related|relevant|equivalent|similar|allied|preferred|preferably|ideally|a plus|or any/i;
+const BACHELORS = ["btech", "bca", "bsc", "bcom", "bba"];
+const POSTGRADUATE = ["mba", "mca", "mtech"];
+
 export const requirements = (text) => {
-  const lines = text.split(/\n|(?<=[a-z)]{2}[.;]) (?=[A-Z])/).map((line) => line.replace(/^[\s*•·\-]+/, "").trim()).filter(Boolean);
-  const courses = new Set();
+  const lines = text.split(/\n|(?<=[a-z)]{2}[.;]) (?=[A-Z])/).map((line) => line.replace(/^[\s*•·●▪○\-]+/, "").trim()).filter(Boolean);
+  const named = new Set();
+  const fromField = new Set();
   const batch = new Set();
   const degreeLines = [];
   let cs = false;
   let any = false;
-  let college = false;
   for (const line of lines) {
     if (line.length > 600) continue;
-    const named = COURSE_PATTERNS.filter(([id, pattern]) => hasCourse(line, id, pattern)).map(([id]) => id);
-    const degree = named.length > 0 || DEGREE_WORD.test(line);
-    if (!degree) {
-      if (/\b(IIT|NIT)s?\b[^.\n]{0,40}\bonly\b|\bonly\b[^.\n]{0,40}\b(IIT|NIT)s?\b/.test(line)) college = true;
-      continue;
-    }
-    // "MBA" in "work with MBA graduates" is rare; "bachelor's in Computer Science" is the common form without a course name.
-    const csBachelor = !ABBREVIATION.test(line) && /\b(degree|bachelor'?s?|pursuing|graduat\w+)\b/i.test(line) && isCs(line);
-    if (named.length || csBachelor || ANY.test(line)) {
-      named.forEach((id) => courses.add(id));
-      if (csBachelor) ["btech", "bca", "bsc", "mca", "mtech"].forEach((id) => courses.add(id));
+    const ids = COURSE_PATTERNS.filter(([id, pattern]) => hasCourse(line, id, pattern)).map(([id]) => id);
+    if (!ids.length && !DEGREE_WORD.test(line)) continue;
+    // "Bachelor's in Computer Science" is the common form without a course name.
+    const csDegree = !ABBREVIATION.test(line) && /\b(degree|bachelor'?s?|pursuing|graduat\w+)\b/i.test(line) && isCs(line);
+    // "Bachelor's or Master's degree" with no subject is open to every degree.
+    const openBachelor = /\bbachelor'?s?\b/i.test(line) && !isCs(line) && !ids.some((id) => BACHELORS.includes(id));
+    if (ids.length || csDegree || openBachelor || ANY.test(line)) {
+      ids.forEach((id) => named.add(id));
+      if (csDegree) ["btech", "bca", "bsc", "mca", "mtech"].forEach((id) => fromField.add(id));
       if (isCs(line)) cs = true;
-      if (ANY.test(line)) any = true;
+      if (openBachelor || ANY.test(line)) any = true;
       degreeLines.push(line);
     }
-    if (/\b(IIT|NIT)s?\b[^.\n]{0,40}\bonly\b|\bonly\b[^.\n]{0,40}\b(IIT|NIT)s?\b/.test(line)) college = true;
     if (/\b(batch|graduat\w+|pass(ing|ed)?[- ]?outs?|class of)\b/i.test(line)) {
       (line.match(/\b20(2[4-9]|30)\b/g) || []).forEach((year) => batch.add(Number(year)));
     }
   }
-  const related = degreeLines.some((line) => /related|relevant|equivalent|similar|allied/i.test(line));
+  // A posting for MBA students may also mention a technical degree; the course it names is the rule.
+  if (![...named].some((id) => POSTGRADUATE.includes(id))) fromField.forEach((id) => named.add(id));
+  const asks = degreeLines[0] || null;
   return {
-    courses: any && !courses.size ? ["any"] : [...courses],
-    // csOnly is a hint for the app: other branches are told to check, never told they fit.
+    courses: [...(any ? ["any"] : []), ...named],
+    // Other branches are told to check, never told they fit.
     csOnly: cs && !any,
-    related,
+    // "Preferred" or "or related": a different course is told to check, not that it is ruled out.
+    flexible: degreeLines.length > 0 && degreeLines.some((line) => SOFT.test(line)),
     batch: [...batch].sort(),
-    college: college ? "Only IIT, NIT or IIIT students" : null,
+    premier: lines.some((line) => line.length <= 600 && COLLEGE.test(line)),
     // The company's own words, short, so the student can see the rule itself.
-    asks: degreeLines.length ? (degreeLines[0].length > 180 ? `${degreeLines[0].slice(0, 177).trim()}...` : degreeLines[0]) : null,
+    asks: asks && asks.length > 180 ? `${asks.slice(0, 177).trim()}...` : asks,
   };
 };
 

@@ -2,7 +2,7 @@
 //   node tools/tech-jobs/fetch.mjs            writes tech-jobs.json
 //   node tools/tech-jobs/fetch.mjs --dry-run  only prints what it would write
 import { readFileSync, writeFileSync } from "node:fs";
-import { mergeJobs, toJob, toText } from "./parse.mjs";
+import { indiaPlaces, looksEntry, mergeJobs, toJob, toText } from "./parse.mjs";
 
 const here = (name) => new URL(name, import.meta.url);
 const OUT = here("../../tech-jobs.json");
@@ -20,8 +20,46 @@ const readJson = (url, fallback) => {
   }
 };
 
-const get = async (url) => {
-  const response = await fetch(url, { headers: { "User-Agent": "StudyGarage-jobs (github.com/Siddiq3/Api)" }, signal: AbortSignal.timeout(30000) });
+const AGENT = "StudyGarage-jobs (github.com/Siddiq3/Api)";
+
+// A site that asks robots to stay away from a path is not read.
+const robots = new Map();
+const allowed = async (url) => {
+  const { origin, pathname, search } = new URL(url);
+  if (!robots.has(origin)) {
+    robots.set(origin, (async () => {
+      const response = await fetch(`${origin}/robots.txt`, { headers: { "User-Agent": AGENT }, signal: AbortSignal.timeout(15000) });
+      if (response.status >= 500) throw new Error("robots.txt could not be read");
+      const text = response.ok ? await response.text() : "";
+      const rules = [];
+      let ours = false;
+      let inRules = false;
+      for (const line of text.split(/\r?\n/)) {
+        const [, key, value] = line.replace(/#.*/, "").match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/) || [];
+        if (!key) continue;
+        if (/^user-agent$/i.test(key)) {
+          ours = (inRules ? false : ours) || value === "*";
+          inRules = false;
+        } else {
+          inRules = true;
+          if (ours && value && /^(dis)?allow$/i.test(key)) rules.push({ allow: /^allow$/i.test(key), value, pattern: new RegExp(`^${value.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}`) });
+        }
+      }
+      return rules;
+    })());
+  }
+  const hit = (await robots.get(origin)).filter((rule) => rule.pattern.test(pathname + search)).sort((a, b) => b.value.length - a.value.length || b.allow - a.allow)[0];
+  return !hit || hit.allow;
+};
+
+const get = async (url, body) => {
+  if (!(await allowed(url))) throw new Error("robots.txt does not allow it");
+  const response = await fetch(url, {
+    method: body ? "POST" : "GET",
+    headers: { "User-Agent": AGENT, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(30000),
+  });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 };
@@ -44,6 +82,39 @@ const ATS = {
       id: `as-${slug}-${job.id}`, company, title: job.title, url: job.jobUrl, postedAt: job.publishedAt, text: toText(job.descriptionPlain || job.descriptionHtml),
       places: [job.location, job.address?.postalAddress?.addressCountry, ...(job.secondaryLocations || []).map((item) => item.location)], commitment: job.employmentType,
     })),
+  // Workday boards hold thousands of jobs, so they are searched, and only entry-level titles are opened.
+  workday: async ({ slug, company }) => {
+    const [host, site] = slug.split("/");
+    const tenant = host.split(".")[0];
+    const base = `https://${host}.myworkdayjobs.com/wday/cxs/${tenant}/${site}`;
+    const found = new Map();
+    for (const searchText of ["intern India", "graduate trainee India", "associate software engineer India", "apprentice India"]) {
+      const page = await get(`${base}/jobs`, { appliedFacets: {}, limit: 20, offset: 0, searchText });
+      for (const item of page.jobPostings || []) if (item.externalPath) found.set(item.externalPath, item);
+    }
+    const picked = [...found.values()].filter((item) => looksEntry(item.title) && (/^\d+ locations?$/i.test(item.locationsText || "") || indiaPlaces([item.locationsText, item.externalPath.replace(/-/g, " ")]).length)).slice(0, 25);
+    const jobs = [];
+    for (const item of picked) {
+      const info = (await get(`${base}${item.externalPath}`)).jobPostingInfo;
+      if (!info || info.canApply === false) continue;
+      jobs.push({
+        id: `wd-${tenant}-${info.jobReqId || info.id}`, company, title: info.title, text: toText(info.jobDescription), url: info.externalUrl, postedAt: info.startDate,
+        places: [info.location, ...(info.additionalLocations || []), info.country?.descriptor === "India" ? "India" : null], deadline: info.endDate, commitment: info.timeType,
+      });
+    }
+    return jobs;
+  },
+  amazon: async ({ company }) => {
+    const jobs = new Map();
+    for (const query of ["intern", "software development engineer I", "graduate", "associate"]) {
+      const page = await get(`https://www.amazon.jobs/en/search.json?base_query=${encodeURIComponent(query)}&normalized_country_code%5B%5D=IND&result_limit=100&sort=recent`);
+      for (const job of page.jobs || []) jobs.set(job.id_icims, job);
+    }
+    return [...jobs.values()].map((job) => ({
+      id: `am-${job.id_icims}`, company, title: job.title, url: `https://www.amazon.jobs${job.job_path}`, postedAt: job.posted_date,
+      text: [job.basic_qualifications, job.preferred_qualifications, job.description].map(toText).join("\n"), places: [job.normalized_location, job.location],
+    }));
+  },
 };
 
 const { boards } = readJson(here("./boards.json"), { boards: [] });

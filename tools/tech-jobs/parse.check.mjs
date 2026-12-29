@@ -27,10 +27,16 @@ assert.deepEqual(named.batch, [2026, 2027]);
 assert.equal(named.csOnly, false);
 assert.deepEqual(requirements("You will be in the team. It will be, or be in, ours.").courses, []);
 const cs = requirements("Bachelor's degree in Computer Science or a related field");
-assert.ok(cs.csOnly && cs.related && cs.courses.includes("mca") && cs.courses.includes("btech") && !cs.courses.includes("mba"));
+assert.ok(cs.csOnly && cs.flexible && cs.courses.includes("mca") && cs.courses.includes("btech") && !cs.courses.includes("mba"));
 assert.deepEqual(requirements("Any graduate can apply").courses, ["any"]);
 assert.deepEqual(requirements("Founded in 2024, we grew fast").batch, []);
-assert.ok(requirements("Final year (graduating 2027) B.Tech students\nFrom IIT / NIT / IIIT only").college);
+assert.ok(requirements("Final year (graduating 2027) B.Tech students\nFrom IIT / NIT / IIIT only").premier);
+
+const hr = requirements("Bachelor's or Master's degree (MBA/PGDM in HR preferred)");
+assert.deepEqual([hr.courses, hr.flexible], [["any", "mba"], true]);
+const pm = requirements("Enrolled in a premier MBA program (IIM, ISB)\nA bachelor's degree in Computer Science helps");
+assert.deepEqual([pm.courses, pm.premier], [["mba"], true]);
+assert.equal(fieldOf("People Support Associate"), "business");
 
 assert.equal(toJob(raw(), now).type, "internship");
 assert.equal(toJob(raw({ title: "Senior Software Engineer", text: "0-1 years" }), now), null);
