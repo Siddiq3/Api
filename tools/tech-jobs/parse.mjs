@@ -35,9 +35,6 @@ const SENIOR = /\b(senior|sr|lead|principal|staff|manager|director|head|architec
 const INTERN = /\b(intern|interns|internship)\b/i;
 const ENTRY = /\b(trainee|fresher|freshers|apprentice|new grad|new graduate|graduate|university grad|campus|early career|entry[- ]level)\b/i;
 
-// Used before a posting is opened, where only its title is known.
-export const looksEntry = (title = "") => INTERN.test(title) || ENTRY.test(title) || (/\b(associate|junior|engineer i|developer i|analyst i)\b/i.test(title) && !SENIOR.test(title));
-
 // The lowest experience the posting asks for, in years, or null when it does not say.
 export const experience = (text) => {
   if (/\b(freshers?|no (prior |previous |work )?experience (is )?(required|needed|necessary))\b/i.test(text)) return { min: 0, max: null };
