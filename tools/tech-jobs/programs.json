@@ -1,0 +1,14 @@
+[
+ { "company": "TCS", "name": "Fresher hiring (NQT)", "courses": [], "link": "https://www.tcs.com/careers/india", "checked": "2026-12-29" },
+ { "company": "TCS", "name": "BSc Ignite", "courses": ["bsc"], "link": "https://www.tcs.com/careers/india/tcs-bsc-ignite-Hiring", "checked": "2026-12-29" },
+ { "company": "Infosys", "name": "Graduates and internships", "courses": [], "link": "https://www.infosys.com/careers.html", "checked": "2026-12-29" },
+ { "company": "Wipro", "name": "Elite: engineering graduates", "courses": ["btech"], "link": "https://careers.wipro.com/content/Early-Careers/", "checked": "2026-12-29" },
+ { "company": "Wipro", "name": "WILP: work and study", "courses": ["bca", "bsc"], "link": "https://careers.wipro.com/content/Early-Careers/", "checked": "2026-12-29" },
+ { "company": "Cognizant", "name": "GenC", "courses": [], "link": "https://careers.cognizant.com/india-en/pathways-to-cognizant/genc-program/", "checked": "2026-12-29" },
+ { "company": "HCLTech", "name": "Graduate Engineer Trainee", "courses": ["btech", "mtech"], "link": "https://www.hcltech.com/careers/campus-hiring", "checked": "2026-12-29" },
+ { "company": "HCLTech", "name": "Graduate Trainee", "courses": ["ba", "bba", "bcom", "bca", "bsc", "pharmacy"], "link": "https://www.hcltech.com/careers/campus-hiring", "checked": "2026-12-29" },
+ { "company": "HCLTech", "name": "Management Graduate", "courses": ["mba"], "link": "https://www.hcltech.com/careers/campus-hiring", "checked": "2026-12-29" },
+ { "company": "Capgemini", "name": "Technical graduates", "courses": [], "link": "https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/technical-graduates/", "checked": "2026-12-29" },
+ { "company": "Capgemini", "name": "Management graduates", "courses": [], "link": "https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/management-graduates/", "checked": "2026-12-29" },
+ { "company": "Accenture", "name": "Early career jobs", "courses": [], "link": "https://www.accenture.com/in-en/careers/life-at-accenture/entry-level", "checked": "2026-12-29" }
+]
