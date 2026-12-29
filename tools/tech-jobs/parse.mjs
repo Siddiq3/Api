@@ -91,7 +91,7 @@ const BACHELORS = ["btech", "bca", "bsc", "bcom", "bba"];
 const POSTGRADUATE = ["mba", "mca", "mtech"];
 
 export const requirements = (text) => {
-  const lines = text.split(/\n|(?<=[a-z)]{2}[.;]) (?=[A-Z])/).map((line) => line.replace(/^[\s*•·●▪○\-]+/, "").trim()).filter(Boolean);
+  const lines = text.split(/\n|(?<=[a-z)]{2}[.;]) (?=[A-Z])/).map((line) => line.replace(/^[\s*•·●▪○.\-]+/, "").trim()).filter(Boolean);
   const named = new Set();
   const fromField = new Set();
   const batch = new Set();

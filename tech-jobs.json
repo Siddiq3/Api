@@ -1,0 +1,707 @@
+{
+ "schema": 1,
+ "updatedOn": "2026-12-29",
+ "jobs": [
+  {
+   "id": "am-10563243",
+   "company": "Amazon",
+   "title": "Technical Infrastructure Program Manager Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Mumbai"
+   ],
+   "courses": [
+    "btech",
+    "bca",
+    "bsc",
+    "mca",
+    "mtech"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Currently enrolled in the final year of a Bachelor's degree (or pursuing Master's degree) in Engineering (Mechanical, Electrical, Civil), Computer Science, or a related technica...",
+   "experience": null,
+   "postedOn": "2026-12-28",
+   "lastDate": null,
+   "link": "https://www.amazon.jobs/en/jobs/10563243/technical-infrastructure-program-manager-intern",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "as-sarvam-9b015b98-4dc8-4e28-9ea8-15152157a87e",
+   "company": "Sarvam AI",
+   "title": "Customer Experience Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-12-28",
+   "lastDate": null,
+   "link": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "gh-rubrik-8345283",
+   "company": "Rubrik",
+   "title": "Product Management Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "mba"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [
+    2027
+   ],
+   "premier": true,
+   "asks": "Education: Currently enrolled in a premier MBA/management program (IIM, ISB, or equivalent global top-tier business school) graduating in 2027/28",
+   "experience": null,
+   "postedOn": "2026-12-24",
+   "lastDate": null,
+   "link": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-e3c540e6-83f6-442e-a8ad-4943d0e49aba",
+   "company": "Paytm",
+   "title": "Intern - Business Growth(Broking) - Paytm Money",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru",
+    "Mumbai"
+   ],
+   "courses": [
+    "mba"
+   ],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": "We are looking for enthusiastic and driven MBA graduates or students currently pursuing an MBA to join our team as Business Growth Interns.",
+   "experience": null,
+   "postedOn": "2026-12-18",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/e3c540e6-83f6-442e-a8ad-4943d0e49aba",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-572e7bf8-6a5b-4393-b550-f66fa409fb02",
+   "company": "Paytm",
+   "title": "Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent)",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Pursuing or recently completed a bachelor's or master's degree in Human Resources, Business Administration, or a related discipline.",
+   "experience": "0-1 years",
+   "postedOn": "2026-12-16",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "am-10627794",
+   "company": "Amazon",
+   "title": "SDE I Intern, Amazon University Talent Acquisition",
+   "type": "internship",
+   "field": "software",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "btech",
+    "bca",
+    "bsc",
+    "mca",
+    "mtech"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [
+    2028
+   ],
+   "premier": false,
+   "asks": "Currently enrolled in a Bachelor's or Master's Degree in Computer Science, Computer Engineering, or related field at time of application -Year of Graduation 2028",
+   "experience": null,
+   "postedOn": "2026-12-14",
+   "lastDate": null,
+   "link": "https://www.amazon.jobs/en/jobs/10627794/sde-i-intern-amazon-university-talent-acquisition",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "gh-stripe-8447243",
+   "company": "Stripe",
+   "title": "People Support Associate (Recruitment Coordination)",
+   "type": "job",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": "Freshers",
+   "postedOn": "2026-12-10",
+   "lastDate": null,
+   "link": "https://stripe.com/jobs/search?gh_jid=8447243",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "gh-razorpaysoftwareprivatelimited-4759115005",
+   "company": "Razorpay",
+   "title": "Analyst, Financial Operations",
+   "type": "job",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Education: Bachelor's degree in Commerce, Accounting, Finance, Business Administration, or related quantitative field.",
+   "experience": "0-2 years",
+   "postedOn": "2026-12-01",
+   "lastDate": null,
+   "link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759115005",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-6d7551f7-34c3-46a2-a4e4-18b29f15338c",
+   "company": "Paytm",
+   "title": "Talent Acquisition Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Noida",
+    "Gurugram"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-12-01",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-wayground-bceb284f-56bd-48a1-9c46-dec05d28dc18",
+   "company": "Wayground (Quizizz)",
+   "title": "Software Engineer, Intern",
+   "type": "internship",
+   "field": "software",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-12-01",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/Wayground/bceb284f-56bd-48a1-9c46-dec05d28dc18",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "company": "Zeta",
+   "title": "Intern - People Partner",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "mba"
+   ],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Masters/MBA degree in Psychology/ Human Resources or a related field is preferred",
+   "experience": null,
+   "postedOn": "2026-11-26",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "company": "Paytm",
+   "title": "Talent Acquisition Intern- Product hiring",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Noida"
+   ],
+   "courses": [
+    "any",
+    "mba"
+   ],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Currently pursuing or recently completed a Bachelor's or Master's degree (MBA/PGDM in HR preferred)",
+   "experience": null,
+   "postedOn": "2026-11-25",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "am-10611254",
+   "company": "Amazon",
+   "title": "Associate, ML Data Operations, GO-AI Operations",
+   "type": "job",
+   "field": "data",
+   "locations": [
+    "Hyderabad"
+   ],
+   "courses": [
+    "any"
+   ],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": "Bachelor's degree",
+   "experience": "0-2 years",
+   "postedOn": "2026-11-23",
+   "lastDate": null,
+   "link": "https://www.amazon.jobs/en/jobs/10611254/associate-ml-data-operations-go-ai-operations",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-hevodata-4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+   "company": "Hevo Data",
+   "title": "Associate SDE",
+   "type": "job",
+   "field": "software",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "btech"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "B Tech in Computer Science or equivalent from a reputed college.",
+   "experience": "Freshers",
+   "postedOn": "2026-11-18",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-fampay-213870db-ddfd-4519-9a57-54691d89cca5",
+   "company": "FamPay",
+   "title": "People Operations Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-10-27",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/fampay/213870db-ddfd-4519-9a57-54691d89cca5",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-95eadc2b-27bf-40fe-b6e6-93aaeadd08f7",
+   "company": "Paytm",
+   "title": "Talent Acquisition Intern - IT Recruitment",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Noida"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-10-20",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/95eadc2b-27bf-40fe-b6e6-93aaeadd08f7",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-426a6834-1397-4e65-94af-69874c790805",
+   "company": "Paytm",
+   "title": "Intern - Talent Acquisition",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Gurugram",
+    "Noida"
+   ],
+   "courses": [
+    "any",
+    "mba"
+   ],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Pursuing or recently completed a Bachelor's or Master's degree (MBA/PGDM in Human Resources or related fields preferred).",
+   "experience": null,
+   "postedOn": "2026-10-07",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/426a6834-1397-4e65-94af-69874c790805",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "gh-towerresearchcapital-8239067",
+   "company": "Tower Research Capital",
+   "title": "HR Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Gurugram"
+   ],
+   "courses": [
+    "mba"
+   ],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": "Holding a Master of Business Administration (MBA) in Human Resources.",
+   "experience": null,
+   "postedOn": "2026-09-29",
+   "lastDate": null,
+   "link": "https://www.tower-research.com/open-positions/?gh_jid=8239067",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "company": "Paytm",
+   "title": "Talent Acquisition Intern - Noida",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Noida"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-09-09",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-paytm-88e8b698-8f03-4e09-9581-168f831fb3af",
+   "company": "Paytm",
+   "title": "Talent Acquisition Intern - Bangalore",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-09-08",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/paytm/88e8b698-8f03-4e09-9581-168f831fb3af",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "gh-rubrik-8166537",
+   "company": "Rubrik",
+   "title": "Software Engineer (CPD) - Winter Intern",
+   "type": "internship",
+   "field": "software",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "btech",
+    "bca",
+    "bsc",
+    "mca",
+    "mtech"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [
+    2027
+   ],
+   "premier": false,
+   "asks": "Bachelor's or Master's degree, preferably in Computer Science",
+   "experience": null,
+   "postedOn": "2026-09-06",
+   "lastDate": null,
+   "link": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-sprinto-78b7b003-6c37-4e49-a110-5f54d9e9bddf",
+   "company": "Sprinto",
+   "title": "Finance Intern - Remote",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Remote, India"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "Bachelor's degree in Accounting, Finance, or related field;",
+   "experience": null,
+   "postedOn": "2026-08-21",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/Sprinto/78b7b003-6c37-4e49-a110-5f54d9e9bddf",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-sprinto-24691575-e46e-4d9f-a07a-137d1d84ea55",
+   "company": "Sprinto",
+   "title": "Talent Acquisition Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": null,
+   "postedOn": "2026-08-13",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/Sprinto/24691575-e46e-4d9f-a07a-137d1d84ea55",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-hevodata-6cbbe304-e065-4711-bf3e-756795d2bc2a",
+   "company": "Hevo Data",
+   "title": "SDE I",
+   "type": "job",
+   "field": "software",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "btech"
+   ],
+   "csOnly": true,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "B Tech in Computer Science or equivalent from a reputed college.",
+   "experience": "0-1 years",
+   "postedOn": "2026-07-27",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "as-bolna-131e206f-3fd9-4905-9f4c-c3fdc4c32cc9",
+   "company": "Bolna AI",
+   "title": "AI Solutions Engineer",
+   "type": "job",
+   "field": "data",
+   "locations": [
+    "Bengaluru",
+    "Delhi"
+   ],
+   "courses": [],
+   "csOnly": false,
+   "flexible": false,
+   "batch": [],
+   "premier": false,
+   "asks": null,
+   "experience": "Freshers",
+   "postedOn": "2026-07-03",
+   "lastDate": null,
+   "link": "https://jobs.ashbyhq.com/bolna/131e206f-3fd9-4905-9f4c-c3fdc4c32cc9",
+   "seenOn": "2026-12-29"
+  },
+  {
+   "id": "lv-sprinto-856517f8-cc53-4d48-a5aa-137734e61489",
+   "company": "Sprinto",
+   "title": "Revenue & Operations Intern",
+   "type": "internship",
+   "field": "business",
+   "locations": [
+    "Bengaluru"
+   ],
+   "courses": [
+    "btech"
+   ],
+   "csOnly": false,
+   "flexible": true,
+   "batch": [],
+   "premier": false,
+   "asks": "You're currently pursuing or have recently completed a degree in Engineering, Business, Analytics, Economics, or a related field , and are excited to understand how high-growth...",
+   "experience": null,
+   "postedOn": "2026-05-27",
+   "lastDate": null,
+   "link": "https://jobs.lever.co/Sprinto/856517f8-cc53-4d48-a5aa-137734e61489",
+   "seenOn": "2026-12-29"
+  }
+ ],
+ "programs": [
+  {
+   "company": "TCS",
+   "name": "Fresher hiring (NQT)",
+   "courses": [],
+   "link": "https://www.tcs.com/careers/india",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "TCS",
+   "name": "BSc Ignite",
+   "courses": [
+    "bsc"
+   ],
+   "link": "https://www.tcs.com/careers/india/tcs-bsc-ignite-Hiring",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Infosys",
+   "name": "Graduates and internships",
+   "courses": [],
+   "link": "https://www.infosys.com/careers.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Wipro",
+   "name": "Elite: engineering graduates",
+   "courses": [
+    "btech"
+   ],
+   "link": "https://careers.wipro.com/content/Early-Careers/",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Wipro",
+   "name": "WILP: work and study",
+   "courses": [
+    "bca",
+    "bsc"
+   ],
+   "link": "https://careers.wipro.com/content/Early-Careers/",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Cognizant",
+   "name": "GenC",
+   "courses": [],
+   "link": "https://careers.cognizant.com/india-en/pathways-to-cognizant/genc-program/",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "HCLTech",
+   "name": "Graduate Engineer Trainee",
+   "courses": [
+    "btech",
+    "mtech"
+   ],
+   "link": "https://www.hcltech.com/careers/campus-hiring",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "HCLTech",
+   "name": "Graduate Trainee",
+   "courses": [
+    "ba",
+    "bba",
+    "bcom",
+    "bca",
+    "bsc",
+    "pharmacy"
+   ],
+   "link": "https://www.hcltech.com/careers/campus-hiring",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "HCLTech",
+   "name": "Management Graduate",
+   "courses": [
+    "mba"
+   ],
+   "link": "https://www.hcltech.com/careers/campus-hiring",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Capgemini",
+   "name": "Technical graduates",
+   "courses": [],
+   "link": "https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/technical-graduates/",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Capgemini",
+   "name": "Management graduates",
+   "courses": [],
+   "link": "https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/management-graduates/",
+   "checked": "2026-12-29"
+  },
+  {
+   "company": "Accenture",
+   "name": "Early career jobs",
+   "courses": [],
+   "link": "https://www.accenture.com/in-en/careers/life-at-accenture/entry-level",
+   "checked": "2026-12-29"
+  }
+ ]
+}
