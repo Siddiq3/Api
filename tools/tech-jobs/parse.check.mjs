@@ -45,9 +45,15 @@ assert.equal(fieldOf("People Support Associate"), "business");
 
 assert.equal(toJob(raw(), now).type, "internship");
 assert.equal(toJob(raw({ title: "Senior Software Engineer", text: "0-1 years" }), now), null);
+const senior = toJob(raw({ title: "Senior Software Engineer", text: "5+ years of experience in Java" }), now);
+assert.deepEqual([senior.minYears, senior.maxYears], [5, null]);
+assert.equal(toJob(raw({ title: "Product Management | Experience : 4 -8 yrs" }), now).minYears, 4);
+assert.equal(toJob(raw({ title: "Senior Software Engineer" }), now), null);
+assert.equal(toJob(raw({ title: "Software Engineer", text: "3-5 years", postedAt: "2026-08-01" }), now), null);
 assert.equal(toJob(raw({ title: "Software Engineer" }), now), null);
-assert.equal(toJob(raw({ title: "Software Engineer", text: "0-1 years of experience" }), now).experience, "0-1 years");
-assert.equal(toJob(raw({ title: "Graduate Engineer Trainee", text: "2+ years of experience" }), now), null);
+assert.equal(toJob(raw({ title: "Software Engineer", text: "0-1 years of experience" }), now).maxYears, 1);
+assert.deepEqual([toJob(raw(), now).minYears, toJob(raw(), now).maxYears], [0, 0]);
+assert.equal(toJob(raw({ title: "Graduate Engineer Trainee", text: "2+ years of experience" }), now).minYears, 2);
 assert.equal(toJob(raw({ places: ["London"] }), now), null);
 assert.equal(toJob(raw({ postedAt: "2026-02-01" }), now), null);
 assert.equal(toJob(raw({ deadline: "2026-12-01" }), now), null);

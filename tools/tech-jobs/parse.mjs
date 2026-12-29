@@ -4,6 +4,9 @@
 
 const DAY = 86400000;
 export const MAX_AGE_DAYS = 240;
+// Experienced openings are many and fill faster, so only recent ones are kept.
+const MAX_AGE_EXPERIENCED = 120;
+const MAX_YEARS = 15;
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', ndash: "-", mdash: "-", "#x27": "'", bull: " " };
 const decode = (text) => text.replace(/&(#?\w+);/g, (all, name) => ENTITIES[name.toLowerCase()] ?? all);
@@ -152,14 +155,17 @@ export const toJob = (raw, now = new Date()) => {
   if (!field) return null;
 
   const intern = INTERN.test(title) || INTERN.test(raw.commitment || "");
-  if (SENIOR.test(title.replace(/\b20\d\d\b/g, "")) && !intern) return null;
-  const exp = experience(raw.text);
-  if (exp && exp.min >= 1) return null;
-  // Without an entry-level word in the title, the posting itself must say freshers or 0 years.
+  // Some titles carry the years themselves: "Product Manager | Experience: 4-8 yrs".
+  const exp = experience(`${title}\n${raw.text}`);
+  // The app matches on experience, so a posting that gives neither years nor an entry-level title cannot be used.
   if (!intern && !ENTRY.test(title) && !exp) return null;
+  if (exp && exp.min > MAX_YEARS) return null;
+  const minYears = intern ? 0 : exp ? exp.min : 0;
+  const senior = SENIOR.test(title.replace(/\b20\d\d\b/g, "").split("|")[0]);
+  if (senior && !intern && minYears < 2) return null;
 
   const postedOn = isoDay(raw.postedAt);
-  if (!postedOn || (now - new Date(postedOn)) / DAY > MAX_AGE_DAYS) return null;
+  if (!postedOn || (now - new Date(postedOn)) / DAY > (minYears ? MAX_AGE_EXPERIENCED : MAX_AGE_DAYS)) return null;
   const lastDate = raw.deadline ? isoDay(raw.deadline) : null;
   if (lastDate && lastDate < isoDay(now)) return null;
 
@@ -171,7 +177,9 @@ export const toJob = (raw, now = new Date()) => {
     field,
     locations,
     ...requirements(raw.text),
-    experience: exp ? (exp.max ? `0-${exp.max} years` : "Freshers") : null,
+    // An internship is for students, whatever years the text mentions.
+    minYears,
+    maxYears: intern ? 0 : exp ? exp.max : null,
     postedOn,
     lastDate,
     link: raw.url,

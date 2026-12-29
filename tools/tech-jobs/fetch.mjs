@@ -7,7 +7,7 @@ import { indiaPlaces, mergeJobs, toJob, toText } from "./parse.mjs";
 const here = (name) => new URL(name, import.meta.url);
 const OUT = here("../../tech-jobs.json");
 const DRY = process.argv.includes("--dry-run");
-const MAX_JOBS = 250;
+const MAX_JOBS = 1200;
 const KEEP_DAYS = 3;
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
@@ -108,7 +108,7 @@ const read = async (board) => {
 const results = [];
 for (let start = 0; start < boards.length; start += 8) results.push(...(await Promise.all(boards.slice(start, start + 8).map(read))));
 
-for (const { board, total, india, jobs, error } of results) console.log(`${error ? "FAIL" : "ok  "} ${board.ats}/${board.slug}: ${error || `${jobs.length} fresher openings, ${india} jobs in India, ${total} in all`}`);
+for (const { board, total, india, jobs, error } of results) console.log(`${error ? "FAIL" : "ok  "} ${board.ats}/${board.slug}: ${error || `${jobs.filter((job) => !job.minYears).length} fresher and ${jobs.filter((job) => job.minYears).length} experienced openings, ${india} jobs in India, ${total} in all`}`);
 
 const good = results.filter((result) => !result.error);
 if (!good.length) {
@@ -122,10 +122,17 @@ const kept = old.jobs.filter((job) => failed.has(job.company) && job.seenOn && (
 // Openings added by hand, such as campus drives of companies without a public board. They need a lastDate, so they go away by themselves.
 const manual = readJson(here("./manual.json"), []).filter((job) => job.lastDate >= today);
 
-const jobs = mergeJobs([...manual, ...good.flatMap((result) => result.jobs.map((job) => ({ ...job, seenOn: today }))), ...kept]).slice(0, MAX_JOBS);
+const jobs = mergeJobs([...manual, ...good.flatMap((result) => result.jobs.map((job) => ({ ...job, seenOn: today }))), ...kept])
+  // Fresher openings are few, so they are never the ones cut off.
+  .sort((a, b) => Boolean(a.minYears) - Boolean(b.minYears) || b.postedOn.localeCompare(a.postedOn))
+  .slice(0, MAX_JOBS);
 // Official fresher pages of the big recruiters. courses is filled only where the page names them.
 const data = { schema: 1, updatedOn: today, jobs, programs: readJson(here("./programs.json"), []) };
 
 console.log(`\n${jobs.length} openings from ${new Set(jobs.map((job) => job.company)).size} companies, ${failed.size} boards failed`);
 if (DRY) console.log(`-----BEGIN-----\n${jobs.map((job) => JSON.stringify(job)).join("\n")}\n-----END-----`);
-else writeFileSync(OUT, `${JSON.stringify(data, null, 1)}\n`);
+// One job per line: small to download, and the daily change is easy to read.
+else {
+  const list = (rows) => (rows.length ? `[\n${rows.map((row) => JSON.stringify(row)).join(",\n")}\n]` : "[]");
+  writeFileSync(OUT, `{"schema":1,"updatedOn":"${today}","jobs":${list(jobs)},"programs":${list(data.programs)}}\n`);
+}
