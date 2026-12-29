@@ -1,0 +1,48 @@
+// Run: node tools/tech-jobs/parse.check.mjs
+import assert from "node:assert/strict";
+import { experience, fieldOf, indiaPlaces, mergeJobs, requirements, toJob, toText } from "./parse.mjs";
+
+const now = new Date("2026-12-29T00:00:00Z");
+const raw = (over) => ({ id: "x-1", company: "Acme", title: "Software Engineer Intern", places: ["Bengaluru, India"], text: "", url: "https://jobs.lever.co/acme/1", postedAt: "2026-12-20", ...over });
+
+assert.equal(toText("&lt;p&gt;R&amp;amp;D&lt;/p&gt;&lt;li&gt;0 – 1 years&lt;/li&gt;"), "R&D\n0 - 1 years");
+assert.deepEqual(indiaPlaces(["Bangalore / Hyderabad"]), ["Bengaluru", "Hyderabad"]);
+assert.deepEqual(indiaPlaces(["Indianapolis, Indiana"]), []);
+assert.deepEqual(indiaPlaces(["Hyderabad, Pakistan"]), []);
+assert.deepEqual(indiaPlaces(["Remote - India"]), ["Remote, India"]);
+
+assert.deepEqual(experience("0-2 years of experience"), { min: 0, max: 2 });
+assert.equal(experience("0-1 years of AWS\n3+ years of experience in Java").min, 3);
+assert.equal(experience("Freshers can apply").min, 0);
+assert.equal(experience("We are 10 years old"), null);
+
+assert.equal(fieldOf("QA Engineer"), "testing");
+assert.equal(fieldOf("Data Analyst"), "data");
+assert.equal(fieldOf("HR Intern"), "business");
+assert.equal(fieldOf("Warehouse Associate"), null);
+
+const named = requirements("Must be a team player.\nB.Tech/B.E/MCA from 2026 or 2027 batch.\nYou will be working with others.");
+assert.deepEqual(named.courses, ["btech", "mca"]);
+assert.deepEqual(named.batch, [2026, 2027]);
+assert.equal(named.csOnly, false);
+assert.deepEqual(requirements("You will be in the team. It will be, or be in, ours.").courses, []);
+const cs = requirements("Bachelor's degree in Computer Science or a related field");
+assert.ok(cs.csOnly && cs.related && cs.courses.includes("mca") && cs.courses.includes("btech") && !cs.courses.includes("mba"));
+assert.deepEqual(requirements("Any graduate can apply").courses, ["any"]);
+assert.deepEqual(requirements("Founded in 2024, we grew fast").batch, []);
+assert.ok(requirements("Final year (graduating 2027) B.Tech students\nFrom IIT / NIT / IIIT only").college);
+
+assert.equal(toJob(raw(), now).type, "internship");
+assert.equal(toJob(raw({ title: "Senior Software Engineer", text: "0-1 years" }), now), null);
+assert.equal(toJob(raw({ title: "Software Engineer" }), now), null);
+assert.equal(toJob(raw({ title: "Software Engineer", text: "0-1 years of experience" }), now).experience, "0-1 years");
+assert.equal(toJob(raw({ title: "Graduate Engineer Trainee", text: "2+ years of experience" }), now), null);
+assert.equal(toJob(raw({ places: ["London"] }), now), null);
+assert.equal(toJob(raw({ postedAt: "2026-06-01" }), now), null);
+assert.equal(toJob(raw({ deadline: "2026-12-01" }), now), null);
+assert.equal(toJob(raw({ url: "http://x.com" }), now), null);
+
+const merged = mergeJobs([toJob(raw(), now), toJob(raw({ id: "x-2", places: ["Pune"], postedAt: "2026-12-25" }), now)]);
+assert.equal(merged.length, 1);
+assert.deepEqual([merged[0].locations, merged[0].postedOn], [["Bengaluru", "Pune"], "2026-12-25"]);
+console.log("tech jobs checks passed");
