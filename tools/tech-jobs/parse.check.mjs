@@ -49,7 +49,7 @@ assert.equal(toJob(raw({ title: "Software Engineer" }), now), null);
 assert.equal(toJob(raw({ title: "Software Engineer", text: "0-1 years of experience" }), now).experience, "0-1 years");
 assert.equal(toJob(raw({ title: "Graduate Engineer Trainee", text: "2+ years of experience" }), now), null);
 assert.equal(toJob(raw({ places: ["London"] }), now), null);
-assert.equal(toJob(raw({ postedAt: "2026-06-01" }), now), null);
+assert.equal(toJob(raw({ postedAt: "2026-02-01" }), now), null);
 assert.equal(toJob(raw({ deadline: "2026-12-01" }), now), null);
 assert.equal(toJob(raw({ url: "http://x.com" }), now), null);
 

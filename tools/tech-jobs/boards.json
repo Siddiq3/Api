@@ -1,5 +1,5 @@
 {
- "note": "Companies' own public job boards. ats: greenhouse, lever, ashby, successfactors or amazon. slug: the name in the board's address, such as jobs.lever.co/SLUG. For successfactors it is the careers site's host name.",
+ "note": "Companies' own public job boards. ats: greenhouse, lever, ashby or amazon. slug: the name in the board's address, such as jobs.lever.co/SLUG.",
  "boards": [
   {"ats": "lever", "slug": "paytm", "company": "Paytm"},
   {"ats": "lever", "slug": "meesho", "company": "Meesho"},
@@ -97,26 +97,6 @@
   {"ats": "ashby", "slug": "ema", "company": "Ema"},
   {"ats": "ashby", "slug": "hackerone", "company": "HackerOne"},
   {"ats": "ashby", "slug": "bolna", "company": "Bolna AI"},
-  {"ats": "ashby", "slug": "lyzr", "company": "Lyzr AI"},
-  {"ats": "successfactors", "slug": "careers.hcltech.com", "company": "HCLTech"},
-  {"ats": "successfactors", "slug": "careers.wipro.com", "company": "Wipro"},
-  {"ats": "successfactors", "slug": "careers.ltimindtree.com", "company": "LTIMindtree"},
-  {"ats": "successfactors", "slug": "careers.ey.com", "company": "EY"},
-  {"ats": "successfactors", "slug": "jobs.sap.com", "company": "SAP"},
-  {"ats": "successfactors", "slug": "careers.birlasoft.com", "company": "Birlasoft"},
-  {"ats": "successfactors", "slug": "careers.cyient.com", "company": "Cyient"},
-  {"ats": "successfactors", "slug": "careers.techmahindra.com", "company": "Tech Mahindra"},
-  {"ats": "successfactors", "slug": "careers.mphasis.com", "company": "Mphasis"},
-  {"ats": "successfactors", "slug": "careers.coforge.com", "company": "Coforge"},
-  {"ats": "successfactors", "slug": "careers.hexaware.com", "company": "Hexaware"},
-  {"ats": "successfactors", "slug": "careers.persistent.com", "company": "Persistent"},
-  {"ats": "successfactors", "slug": "careers.kpit.com", "company": "KPIT"},
-  {"ats": "successfactors", "slug": "careers.sonata-software.com", "company": "Sonata Software"},
-  {"ats": "successfactors", "slug": "careers.zensar.com", "company": "Zensar"},
-  {"ats": "successfactors", "slug": "jobs.tataelxsi.com", "company": "Tata Elxsi"},
-  {"ats": "successfactors", "slug": "careers.ltts.com", "company": "L&T Technology Services"},
-  {"ats": "successfactors", "slug": "careers.genpact.com", "company": "Genpact"},
-  {"ats": "successfactors", "slug": "careers.wns.com", "company": "WNS"},
-  {"ats": "successfactors", "slug": "careers.virtusa.com", "company": "Virtusa"}
+  {"ats": "ashby", "slug": "lyzr", "company": "Lyzr AI"}
  ]
 }

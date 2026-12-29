@@ -3,7 +3,7 @@
 // and the app tells the student to check it.
 
 const DAY = 86400000;
-export const MAX_AGE_DAYS = 120;
+export const MAX_AGE_DAYS = 240;
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', ndash: "-", mdash: "-", "#x27": "'", bull: " " };
 const decode = (text) => text.replace(/&(#?\w+);/g, (all, name) => ENTITIES[name.toLowerCase()] ?? all);
@@ -57,7 +57,7 @@ const FIELDS = [
   ["business", /\b(business|product|sales|marketing|growth|hr|human resources|talent|recruit\w*|people|finance|account\w*|operations|strategy|customer|partnerships?|consult\w*|program|content|social media|founder'?s office|risk|compliance|audit|project)\b/i],
 ];
 const PEOPLE = /\b(people|hr|human resources|talent|recruit\w*)\b/i;
-const NOT_OURS = /\b(delivery (boy|partner)|driver|warehouse|picker|field sales|telecaller|housekeeping|security guard)\b/i;
+const NOT_OURS = /\b(delivery (boy|partner)|driver|warehouse|picker|field sales|telecaller|tele caller|talent communit\w*|future opportunit\w*|housekeeping|security guard)\b/i;
 const fieldIn = (title) => (NOT_OURS.test(title) ? null : PEOPLE.test(title) ? "business" : (FIELDS.find(([, pattern]) => pattern.test(title)) || [null])[0]);
 
 // "SDE Intern, University Talent Acquisition" is a software job: the part before the comma decides.
