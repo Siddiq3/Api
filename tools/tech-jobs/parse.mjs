@@ -35,6 +35,7 @@ export const indiaPlaces = (places) => {
 };
 
 const SENIOR = /\b(senior|sr|lead|principal|staff|manager|director|head|architect|vp|president|chief|expert|specialist ii|ii|iii|iv|[2-9]|l[3-9])\b/i;
+const TOP = /\b(director|head|vp|vice president|president|chief|architect|principal|staff)\b/i;
 const INTERN = /\b(intern|interns|internship)\b/i;
 const ENTRY = /\b(trainee|fresher|freshers|apprentice|new grad|new graduate|graduate|university grad|campus|early career|entry[- ]level)\b/i;
 
@@ -163,6 +164,8 @@ export const toJob = (raw, now = new Date()) => {
   const minYears = intern ? 0 : exp ? exp.min : 0;
   const senior = SENIOR.test(title.replace(/\b20\d\d\b/g, "").split("|")[0]);
   if (senior && !intern && minYears < 2) return null;
+  // A director at "2 to 3 years" means the years were about something else in the text.
+  if (TOP.test(title.split("|")[0]) && !intern && minYears < 6) return null;
 
   const postedOn = isoDay(raw.postedAt);
   if (!postedOn || (now - new Date(postedOn)) / DAY > (minYears ? MAX_AGE_EXPERIENCED : MAX_AGE_DAYS)) return null;

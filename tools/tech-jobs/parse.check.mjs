@@ -62,4 +62,5 @@ assert.equal(toJob(raw({ url: "http://x.com" }), now), null);
 const merged = mergeJobs([toJob(raw(), now), toJob(raw({ id: "x-2", places: ["Pune"], postedAt: "2026-12-25" }), now)]);
 assert.equal(merged.length, 1);
 assert.deepEqual([merged[0].locations, merged[0].postedOn], [["Bengaluru", "Pune"], "2026-12-25"]);
+assert.equal(toJob(raw({ title: "Senior Director, IT", text: "2-3 years" }), now), null);
 console.log("tech jobs checks passed");
