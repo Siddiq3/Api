@@ -2,7 +2,7 @@
 //   node tools/tech-jobs/fetch.mjs            writes tech-jobs.json
 //   node tools/tech-jobs/fetch.mjs --dry-run  only prints what it would write
 import { readFileSync, writeFileSync } from "node:fs";
-import { indiaPlaces, mergeJobs, toJob, toText } from "./parse.mjs";
+import { experience, indiaPlaces, mergeJobs, toJob, toText } from "./parse.mjs";
 
 const here = (name) => new URL(name, import.meta.url);
 const OUT = here("../../tech-jobs.json");
@@ -52,14 +52,14 @@ const allowed = async (url) => {
   return !hit || hit.allow;
 };
 
-const get = async (url) => {
+const get = async (url, kind = "json") => {
   if (!(await allowed(url))) throw new Error("robots.txt does not allow it");
   const response = await fetch(url, {
-    headers: { "User-Agent": AGENT, Accept: "application/json" },
+    headers: { "User-Agent": AGENT, Accept: kind === "json" ? "application/json" : "application/rss+xml, text/xml" },
     signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
+  return response[kind]();
 };
 
 const ATS = {
@@ -80,6 +80,22 @@ const ATS = {
       id: `as-${slug}-${job.id}`, company, title: job.title, url: job.jobUrl, postedAt: job.publishedAt, text: toText(job.descriptionPlain || job.descriptionHtml),
       places: [job.location, job.address?.postalAddress?.addressCountry, ...(job.secondaryLocations || []).map((item) => item.location)], commitment: job.employmentType,
     })),
+  // SAP SuccessFactors career sites publish an RSS feed of their jobs.
+  successfactors: async ({ slug, company }) => {
+    const jobs = new Map();
+    for (const word of ["campus", "fresher", "trainee", "intern", "graduate"]) {
+      const feed = await get(`https://${slug}/services/rss/job/?locale=en_US&keywords=(${word})`, "text");
+      if (!/<(rss|feed)\b/i.test(feed)) throw new Error("not an RSS feed");
+      if (process.env.DEBUG_JOBS && word === "campus") console.log("RAW", slug, feed.slice(0, 1800).replace(/\s+/g, " "));
+      for (const [, item] of feed.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const tag = (name) => (item.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)) || [])[1]?.replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, "").trim();
+        const [, title, place] = toText(tag("title")).match(/^(.*?)\s*\(([^()]*)\)\s*$/) || [null, toText(tag("title")), ""];
+        const url = toText(tag("link")).replace(/^http:/, "https:").split("?")[0];
+        jobs.set(url, { id: `sf-${slug}-${url.match(/\/(\d+)[^/]*\/?$/)?.[1] || url}`, company, title, url, postedAt: tag("pubDate"), text: toText(tag("description")), places: [place, /,\s*IN\s*(,|$)/.test(place) && !/\bUS\b/.test(place) ? "India" : null] });
+      }
+    }
+    return [...jobs.values()];
+  },
   amazon: async ({ company }) => {
     const jobs = new Map();
     for (const query of ["intern", "software development engineer I", "graduate", "associate"]) {
@@ -99,6 +115,12 @@ const read = async (board) => {
   try {
     const raw = await ATS[board.ats](board);
     const jobs = raw.map((item) => toJob(item, now)).filter(Boolean);
+    if (process.env.DEBUG_JOBS) {
+      raw.filter((item) => indiaPlaces(item.places).length && !toJob(item, now)).forEach((item) => {
+        const exp = experience(item.text);
+        if ((!exp || exp.min <= 2) && !/senior|sr|lead|principal|staff|manager|director|head|architect|\bii+\b/i.test(item.title)) console.log("MISS", board.company, "|", item.title, "|", exp ? `${exp.min}-${exp.max}` : "none", "|", item.postedAt);
+      });
+    }
     return { board, total: raw.length, india: raw.filter((item) => indiaPlaces(item.places).length).length, jobs };
   } catch (error) {
     return { board, error: error.message };

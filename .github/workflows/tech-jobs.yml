@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/tech-jobs/parse.check.mjs
-      - run: node tools/tech-jobs/fetch.mjs --dry-run
+      - run: DEBUG_JOBS=1 node tools/tech-jobs/fetch.mjs --dry-run
 
   update:
     if: github.event_name != 'pull_request'

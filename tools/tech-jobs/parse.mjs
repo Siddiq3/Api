@@ -20,7 +20,7 @@ const CITIES = [
   ["Bengaluru", /\b(bengaluru|bangalore)\b/i], ["Hyderabad", /\bhyderabad\b/i], ["Chennai", /\bchennai\b/i], ["Pune", /\bpune\b/i],
   ["Mumbai", /\b(navi )?mumbai\b/i], ["Gurugram", /\b(gurugram|gurgaon)\b/i], ["Noida", /\bnoida\b/i], ["Delhi", /\bdelhi\b/i],
   ["Visakhapatnam", /\b(visakhapatnam|vizag)\b/i], ["Vijayawada", /\bvijayawada\b/i], ["Kolkata", /\bkolkata\b/i], ["Ahmedabad", /\bahmedabad\b/i],
-  ["Kochi", /\b(kochi|cochin)\b/i], ["Coimbatore", /\bcoimbatore\b/i], ["Jaipur", /\bjaipur\b/i], ["Indore", /\bindore\b/i], ["Mysuru", /\b(mysuru|mysore)\b/i],
+  ["Kochi", /\b(kochi|cochin)\b/i], ["Coimbatore", /\bcoimbatore\b/i], ["Jaipur", /\bjaipur\b/i], ["Indore", /\bindore\b/i], ["Madurai", /\bmadurai\b/i], ["Nagpur", /\bnagpur\b/i], ["Lucknow", /\blucknow\b/i], ["Bhubaneswar", /\bbhubaneswar\b/i], ["Vadodara", /\b(vadodara|baroda)\b/i], ["Thiruvananthapuram", /\b(thiruvananthapuram|trivandrum)\b/i], ["Mysuru", /\b(mysuru|mysore)\b/i],
 ];
 export const indiaPlaces = (places) => {
   const text = places.filter(Boolean).join(" | ");
