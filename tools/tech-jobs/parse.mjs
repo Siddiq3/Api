@@ -55,7 +55,7 @@ export const experience = (text) => {
 const FIELDS = [
   ["testing", /\b(qa|sdet|test(er|ing)?|quality (assurance|engineer|analyst))\b/i],
   ["data", /\b(data(?! cent)|analytics|machine learning|ml|ai|business intelligence|bi)\b/i],
-  ["support", /\b(support|help ?desk|system admin\w*|sysadmin|network|noc|infrastructure operations)\b/i],
+  ["support", /\b(support|help ?desk|system admin\w*|sysadmin|network (engineer|administrator|support|operations)|noc|infrastructure operations)\b/i],
   ["software", /\b(software|sde|swe|developer|development engineer|front[- ]?end|back[- ]?end|full[- ]?stack|android|ios|web|devops|sre|site reliability|cloud|security engineer|engineering|platform|firmware|embedded|graduate engineer|engineer)\b/i],
   ["business", /\b(business|product|sales|marketing|growth|hr|human resources|talent|recruit\w*|people|finance|account\w*|operations|strategy|customer|partnerships?|consult\w*|program|content|social media|founder'?s office|risk|compliance|audit|project)\b/i],
 ];
