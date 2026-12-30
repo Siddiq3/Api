@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "updatedOn": "2026-12-30",
+  "jobs": [],
+  "programs": [
+    { "company": "TCS", "name": "Careers in India: fresher hiring and NQT", "link": "https://www.tcs.com/careers/india", "courses": [] },
+    { "company": "Infosys", "name": "Careers: freshers and experienced", "link": "https://www.infosys.com/careers/", "courses": [] },
+    { "company": "Wipro", "name": "Careers: open roles and fresher hiring", "link": "https://careers.wipro.com/", "courses": [] },
+    { "company": "Accenture", "name": "Careers in India", "link": "https://www.accenture.com/in-en/careers", "courses": [] },
+    { "company": "Cognizant", "name": "Careers: search jobs", "link": "https://careers.cognizant.com/global-en/", "courses": [] },
+    { "company": "HCLTech", "name": "Careers: search jobs", "link": "https://careers.hcltech.com/", "courses": [] },
+    { "company": "Capgemini", "name": "Careers in India", "link": "https://www.capgemini.com/in-en/careers/", "courses": [] },
+    { "company": "Tech Mahindra", "name": "Careers: search jobs", "link": "https://careers.techmahindra.com/", "courses": [] },
+    { "company": "LTIMindtree", "name": "Careers", "link": "https://www.ltm.com/careers", "courses": [] },
+    { "company": "IBM", "name": "Careers: search jobs", "link": "https://careers.ibm.com/en_US/careers", "courses": [] }
+  ]
+}
