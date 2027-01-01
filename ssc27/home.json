@@ -25,5 +25,13 @@
     "pin": [
         "fa3"
     ],
-    "tiles": []
+    "tiles": [
+        {
+            "title": "Daily Slip Test",
+            "te": "రోజూ స్లిప్ టెస్ట్",
+            "icon": "create",
+            "url": "https://siddiq3.github.io/Api/slip27/index.html",
+            "new": true
+        }
+    ]
 }
